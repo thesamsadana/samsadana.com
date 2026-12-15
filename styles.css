@@ -800,3 +800,116 @@ body { background: var(--bg); }
   .mosaic figure, .bleed-grid figure, .bleed-grid figure.span2 { height: auto; }
   .photo-row img { height: auto; }
 }
+
+/* ————————————————————————————————————————
+   SAM SADANA — rich deep-green theme (Samar, 2026-12-14)
+   "i want rich vibe on it soo maybe choose a color
+   urself that goes with it instead of white"
+   Jarvis's choice: deep French racing green as the
+   dominant ground across the whole site, like a
+   gallery wall — full-frame photographs pop against
+   it. Warm cream text, marigold gold accents,
+   eyebrows and hairlines, lifted deep-green cards.
+   No white or pale backgrounds anywhere. Editorial
+   layout, typography and full-frame photo rules
+   unchanged.
+   ———————————————————————————————————————— */
+:root {
+  --bg: #07371f;
+  --paper: #07371f;
+  --cream: #0a4527;
+  --ivory: #0a4527;
+  --panel: #0b4a2b;
+  --card: #0b4a2b;
+  --ink: #f3e9d2;
+  --muted: #b7c4a8;
+  --line: rgba(217, 185, 106, .32);
+  --accent: #d9b96a;
+  --accent-light: #e6cc8a;
+  --gold: #d9b96a;
+  --blush: rgba(217, 185, 106, .45);
+  --deep: #002e1a;
+  --racing: #004225;
+  --racing-dark: #002e1a;
+}
+html { background: var(--bg); }
+body { background: var(--bg); color: var(--ink); }
+::selection { background: var(--gold); color: var(--racing-dark); }
+.tint { background: linear-gradient(180deg, #0a4527, #06351f); }
+h1, h2, h3 { color: var(--ink); }
+h1 em, h2 em, h3 em, .manifesto-line em, .t-name em { color: var(--gold); }
+.eyebrow { color: var(--gold); }
+.eyebrow::after { background: var(--gold); }
+.text-link, .service a, .offer-row .offer-text a { color: var(--gold); border-bottom-color: var(--blush); }
+.text-link:hover, .service a:hover { color: var(--ink); border-color: var(--ink); }
+.site-header { background: rgba(0, 46, 26, .92); }
+.site-header.scrolled { border-bottom-color: var(--line); box-shadow: 0 12px 34px rgba(0, 20, 10, .35); }
+.brand-name { color: var(--ink); }
+.brand-sub { color: var(--gold); }
+.nav a { color: var(--ink); }
+.nav a:hover, .nav a.active { color: var(--gold); }
+.nav .btn { color: var(--ink); background: transparent; border-color: var(--blush); }
+.nav .btn:hover { background: var(--gold); border-color: var(--gold); color: var(--racing-dark); }
+.menu-toggle { color: var(--ink); }
+.btn { background: #c9a24b; border-color: #c9a24b; color: var(--racing-dark); }
+.btn:hover { background: var(--ink); border-color: var(--ink); color: var(--racing-dark); box-shadow: 0 14px 30px rgba(0, 20, 10, .4); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--blush); }
+.btn.ghost:hover { background: var(--ink); border-color: var(--ink); color: var(--racing-dark); }
+.btn.light { background: #c9a24b; border-color: #c9a24b; color: var(--racing-dark); }
+.btn.light:hover { background: transparent; color: var(--gold); border-color: var(--gold); }
+.hero { background: var(--racing-dark); }
+.marquee { background: var(--racing-dark); border-color: var(--line); }
+.marquee-track span { color: var(--ink); }
+.marquee-track i { color: var(--gold); }
+.stat b { color: var(--gold); }
+.stat::before { background: var(--gold); }
+.tabs a { color: var(--muted); }
+.tabs a:hover { color: var(--ink); border-bottom-color: var(--gold); }
+.gallery-story { color: var(--muted); }
+.price-box { background: var(--panel); border-color: var(--blush); }
+.checks li::before, summary::after, .reasons li::before { color: var(--gold); }
+.month { background: var(--panel); border-color: var(--line); }
+.dates a { color: var(--ink); border-color: var(--line); }
+.dates a:hover { background: var(--gold); border-color: var(--gold); color: var(--racing-dark); }
+.card, .tier, .offer-row { background: var(--panel); border-color: var(--line); }
+.card { border-top: 2px solid var(--gold); }
+.tier.featured { border-color: var(--gold); box-shadow: 0 24px 50px rgba(0, 20, 10, .45); }
+.tier .tag { background: var(--gold); color: var(--racing-dark); }
+.form label { color: var(--muted); }
+.form input, .form select, .form textarea {
+  background: rgba(0, 46, 26, .55); color: var(--ink);
+  border-bottom-color: var(--line); padding-left: 12px; padding-right: 12px;
+}
+.form input::placeholder, .form textarea::placeholder { color: #8fa383; }
+.form select option { background: var(--racing-dark); color: var(--ink); }
+.form input:focus, .form select:focus, .form textarea:focus { border-bottom-color: var(--gold); }
+.form input:-webkit-autofill, .form textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  -webkit-box-shadow: 0 0 0 60px #06351f inset;
+}
+.site-footer { background: var(--racing-dark); color: #e7dcc0; }
+.footer-giant { border-bottom-color: var(--line); }
+.footer-giant a { color: var(--ink); }
+.footer-giant a:hover, .footer-links a:hover { color: var(--gold); }
+.site-footer .brand-name { color: var(--ink); }
+.site-footer .brand-sub { color: var(--gold); }
+.footer-links a { color: #e7dcc0; }
+.footer-label { color: var(--gold); }
+.footer-bottom { border-top-color: var(--line); }
+.areas { color: var(--muted); }
+.copy { border-top-color: var(--line); color: var(--muted); }
+.lightbox { background: rgba(0, 38, 21, .97); }
+#to-top { background: rgba(0, 46, 26, .92); border-color: var(--line); color: var(--ink); }
+#to-top:hover { background: var(--gold); color: var(--racing-dark); }
+.pin-stage { background: var(--racing-dark); }
+.quote-band, .cta-band { background: var(--racing-dark); }
+.splash { background: var(--racing-dark); }
+.splash-name { color: var(--ink); }
+.splash-sub { color: var(--gold); }
+.filter-btn { border-color: var(--line); color: var(--ink); }
+.filter-btn:hover { border-color: var(--gold); color: var(--gold); }
+.filter-btn.active { background: var(--gold); border-color: var(--gold); color: var(--racing-dark); }
+:focus-visible { outline-color: var(--gold); }
+@media (max-width: 900px) {
+  .nav { background: var(--racing-dark); border-bottom-color: var(--line); }
+}
