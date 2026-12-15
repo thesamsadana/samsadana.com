@@ -913,3 +913,127 @@ h1 em, h2 em, h3 em, .manifesto-line em, .t-name em { color: var(--gold); }
 @media (max-width: 900px) {
   .nav { background: var(--racing-dark); border-bottom-color: var(--line); }
 }
+
+/* ————————————————————————————————————————
+   SAM SADANA — light rich-luxury theme (Samar, 2026-12-14)
+   "keep the website a light color like white or green
+   but make french racing green accents i want a rich
+   luxury vibe"
+   Refined light ground: rich warm ivory, lighter
+   cream panels, soft sage-cream tint bands. French
+   racing green #004225 carries the accents —
+   headings' italic accents, buttons, eyebrows'
+   companion rules, stats, filters, header — and the
+   deep-green bands (hero, marquee, quote/CTA, pin
+   stage, splash, footer) for contrast. Marigold gold
+   is the secondary accent: hairlines and small
+   details. Deep green-black ink, strong contrast.
+   Editorial layout, typography and full-frame photo
+   rules unchanged.
+   ———————————————————————————————————————— */
+:root {
+  --bg: #f5ecd7;
+  --paper: #f5ecd7;
+  --cream: #eadfc2;
+  --ivory: #eadfc2;
+  --panel: #fbf6ea;
+  --card: #fbf6ea;
+  --ink: #12261a;
+  --muted: #5c6a58;
+  --line: #d8c69c;
+  --accent: #004225;
+  --accent-light: #d9b96a;
+  --gold: #a67c24;
+  --blush: #e2d0a4;
+  --deep: #00331d;
+  --racing: #004225;
+  --racing-dark: #002e1a;
+}
+html { background: var(--bg); }
+body { background: var(--bg); color: var(--ink); }
+::selection { background: var(--racing); color: #f8f2e4; }
+.tint { background: linear-gradient(180deg, #efe3c6, #e7d9b8); }
+h1, h2, h3 { color: var(--ink); }
+h1 em, h2 em, h3 em, .manifesto-line em, .t-name em { color: var(--racing); }
+.eyebrow { color: var(--gold); }
+.eyebrow::after { background: var(--gold); }
+.text-link, .service a, .offer-row .offer-text a { color: var(--racing); border-bottom-color: var(--accent-light); }
+.text-link:hover, .service a:hover { color: var(--ink); border-color: var(--ink); }
+.site-header { background: rgba(245, 236, 215, .94); }
+.site-header.scrolled { border-bottom-color: var(--line); box-shadow: 0 12px 34px rgba(0, 51, 29, .10); }
+.brand-name { color: var(--racing-dark); }
+.brand-sub { color: var(--gold); }
+.nav a { color: var(--ink); }
+.nav a:hover, .nav a.active { color: var(--racing); }
+.nav .btn { color: var(--racing); background: transparent; border-color: var(--racing); }
+.nav .btn:hover { background: var(--racing); border-color: var(--racing); color: #f8f2e4; }
+.menu-toggle { color: var(--ink); }
+.btn { background: var(--racing); border-color: var(--racing); color: #f8f2e4; }
+.btn:hover { background: var(--racing-dark); border-color: var(--racing-dark); color: #f8f2e4; box-shadow: 0 14px 30px rgba(0, 66, 37, .28); }
+.btn.ghost { background: transparent; color: var(--racing); border-color: var(--racing); }
+.btn.ghost:hover { background: var(--racing); border-color: var(--racing); color: #f8f2e4; }
+.btn.light { background: #c9a24b; border-color: #c9a24b; color: var(--racing-dark); }
+.btn.light:hover { background: transparent; color: var(--gold); border-color: var(--gold); }
+.hero { background: var(--racing-dark); }
+.hero h1 { color: #f8f2e4; }
+.hero h1 em, .hero .eyebrow { color: var(--accent-light); }
+.hero p { color: rgba(248, 242, 228, .94); }
+.marquee { background: var(--racing); border-color: var(--racing); }
+.marquee-track span { color: #f2e8d2; }
+.marquee-track i { color: var(--accent-light); }
+.stat b { color: var(--racing); }
+.stat::before { background: var(--gold); }
+.tabs a { color: var(--muted); }
+.tabs a:hover { color: var(--racing); border-bottom-color: var(--gold); }
+.gallery-story { color: var(--muted); }
+.price-box { background: var(--panel); border-color: rgba(0, 66, 37, .35); }
+.checks li::before, summary::after, .reasons li::before { color: var(--gold); }
+.month { background: var(--panel); border-color: var(--line); }
+.dates a { color: var(--ink); border-color: var(--line); }
+.dates a:hover { background: var(--racing); border-color: var(--racing); color: #f8f2e4; }
+.card, .tier, .offer-row { background: var(--panel); border-color: var(--line); }
+.card { border-top: 2px solid var(--gold); }
+.tier.featured { border-color: var(--racing); box-shadow: 0 24px 50px rgba(0, 66, 37, .16); }
+.tier .tag { background: var(--racing); color: #f8f2e4; }
+.wall figure, .wall-big figure { background: none; }
+.form label { color: var(--muted); }
+.form input, .form select, .form textarea {
+  background: rgba(251, 246, 234, .65); color: var(--ink);
+  border-bottom-color: var(--line); padding-left: 12px; padding-right: 12px;
+}
+.form input::placeholder, .form textarea::placeholder { color: #8a947e; }
+.form select option { background: var(--panel); color: var(--ink); }
+.form input:focus, .form select:focus, .form textarea:focus { border-bottom-color: var(--racing); }
+.form input:-webkit-autofill, .form textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  -webkit-box-shadow: 0 0 0 60px #fbf6ea inset;
+}
+.site-footer { background: var(--racing-dark); color: #e7dcc0; }
+.footer-giant { border-bottom-color: rgba(217, 185, 106, .32); }
+.footer-giant a { color: #f8f2e4; }
+.footer-giant a:hover, .footer-links a:hover { color: var(--accent-light); }
+.site-footer .brand-name { color: #f8f2e4; }
+.site-footer .brand-sub { color: var(--accent-light); }
+.footer-links a { color: #e7dcc0; }
+.footer-label { color: var(--accent-light); }
+.footer-bottom { border-top-color: rgba(217, 185, 106, .32); }
+.areas { color: #b9c4ae; }
+.copy { border-top-color: rgba(217, 185, 106, .32); color: #a8b89e; }
+.lightbox { background: rgba(0, 38, 21, .97); }
+#to-top { background: rgba(251, 246, 234, .92); border-color: var(--line); color: var(--racing); }
+#to-top:hover { background: var(--racing); color: #f8f2e4; }
+.pin-stage { background: var(--racing-dark); }
+.quote-band, .cta-band { background: var(--racing-dark); }
+.cta-band { color: #f8f2e4; }
+.cta-band h2 { color: #f8f2e4; }
+.cta-band .eyebrow, .quote-band .eyebrow { color: var(--accent-light); }
+.splash { background: var(--racing-dark); }
+.splash-name { color: #f8f2e4; }
+.splash-sub { color: var(--accent-light); }
+.filter-btn { border-color: var(--line); color: var(--ink); }
+.filter-btn:hover { border-color: var(--racing); color: var(--racing); }
+.filter-btn.active { background: var(--racing); border-color: var(--racing); color: #f8f2e4; }
+:focus-visible { outline-color: var(--gold); }
+@media (max-width: 900px) {
+  .nav { background: var(--panel); border-bottom-color: var(--line); }
+}
