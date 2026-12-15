@@ -2120,3 +2120,43 @@ section .wrap.center > .eyebrow.reveal.in, section .wrap.center > h2.reveal.in {
 @media (max-width: 767px) {
   .gallery-block .mosaic:not(.mosaic-portraits) figure:first-child img { max-height: 52vh; }
 }
+
+/* Gallery header stack + gutter standard (2026-12-15).
+   Samar: remove gap between gallery header and
+   subheader; picture gap in his screenshot (~30px
+   desktop) is perfect — standardise on that, only
+   closing wider cream columns, not tighter. */
+.gallery-block .eyebrow { margin: 0 0 8px; }
+.gallery-block .eyebrow::after { margin-top: 8px; }
+.gallery-block h2 { margin: 0 0 2px; line-height: 1.05; }
+.gallery-block .gallery-story { margin: 0 auto; }
+.gallery-block .mosaic:not(.mosaic-portraits) { gap: 30px; }
+.gallery-block .mosaic:not(.mosaic-portraits) figure { flex-basis: calc(33.333% - 20px); }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+2) { flex-basis: calc(58% - 17px); }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+3) { flex-basis: calc(42% - 13px); }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+7) { flex-basis: calc(42% - 13px); }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+8) { flex-basis: calc(58% - 17px); }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+9),
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+1) { flex-basis: calc(50% - 15px); }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:first-child { flex-basis: 100%; }
+.gallery-block .mosaic-portraits { gap: 30px; }
+@media (max-width: 1100px) {
+  .gallery-block .mosaic:not(.mosaic-portraits) { gap: 24px; }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure { flex-basis: calc(50% - 12px); }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+2),
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+8) { flex-basis: calc(58% - 14px); }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+3),
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+7) { flex-basis: calc(42% - 10px); }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:first-child { flex-basis: 100%; }
+  .gallery-block .mosaic-portraits { gap: 24px; }
+}
+@media (max-width: 767px) {
+  .gallery-block .mosaic:not(.mosaic-portraits) { gap: 18px; }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure { flex-basis: calc(50% - 9px); }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+2),
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+8) { flex-basis: 100%; }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+3),
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+7) { flex-basis: calc(50% - 9px); }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:first-child { flex-basis: 100%; }
+  .gallery-block .mosaic-portraits { gap: 18px; }
+}
