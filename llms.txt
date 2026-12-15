@@ -27,7 +27,7 @@
 ## Pages
 
 - Home: https://samsadana.com/
-- Portfolio (315 photographs from 17 celebrations): https://samsadana.com/portfolio.html
+- Portfolio (400 photographs from 17 celebrations): https://samsadana.com/portfolio.html
 - Collections & pricing: https://samsadana.com/pricing.html
 - About Sam: https://samsadana.com/about.html
 - Journal: https://samsadana.com/journal.html
