@@ -1307,3 +1307,131 @@ body { color: var(--ink); }
   .pin-col img { max-height: 38vh; }
   .pin-col.b img { max-height: 32vh; }
 }
+
+/* ————————————————————————————————————————
+   SAM SADANA — fully cream, green as accent only
+   (Samar, 2026-12-14: "imagine a fully cream or
+   beige website with pretty visible green
+   accents... it seems really green... look for
+   websites that have green on it and study them")
+   Studied: Rolex (white/neutral canvas, green
+   restricted to logo/nav/interaction, antique
+   gold sparingly), Bottega Veneta (white canvas,
+   signature green with surgical restraint),
+   Cartier (neutral ground, one signature colour
+   as a single stroke). Lesson: luxury = neutral
+   ground + tiny, precise hits of signature
+   colour. Palette chosen accordingly:
+   parchment cream ground, warm charcoal ink,
+   deep racing green ONLY as accent (brand,
+   buttons, highlights, rules, light tints),
+   antique gold secondary. No green bands.
+   ———————————————————————————————————————— */
+:root {
+  --bg: #f7f1e3;
+  --paper: #f7f1e3;
+  --cream: #efe6d2;
+  --ivory: #efe6d2;
+  --panel: #fdfaf2;
+  --card: #fdfaf2;
+  --ink: #23291f;
+  --muted: #6f6a5c;
+  --line: #ddd0b4;
+  --accent: #0a3a26;
+  --accent-light: #c9a24b;
+  --gold: #a37e2c;
+  --blush: #e6d9bd;
+  --deep: #052e1d;
+  --racing: #0a3a26;
+  --racing-dark: #052e1d;
+}
+html, body { background: var(--bg); }
+body { color: var(--ink); }
+.tint { background: linear-gradient(180deg, #f1e8d4, #eadfc6); }
+/* Header: cream bar, visible green accent strip + hairline */
+.site-header {
+  background: rgba(247, 241, 227, .96);
+  box-shadow: inset 0 3px 0 var(--racing);
+  border-bottom: 1px solid rgba(10, 58, 38, .22);
+}
+.site-header.scrolled { box-shadow: inset 0 3px 0 var(--racing), 0 12px 34px rgba(35, 41, 31, .10); border-bottom-color: rgba(10, 58, 38, .22); }
+.brand-name { color: var(--racing); }
+.brand-sub { color: var(--gold); }
+.nav a { color: var(--ink); }
+.nav a:hover, .nav a.active { color: var(--racing); }
+.nav .btn { color: var(--racing); background: transparent; border-color: var(--racing); }
+.nav .btn:hover { background: var(--racing); border-color: var(--racing); color: #f7f1e3; }
+/* Buttons / highlights: the green hits */
+.btn { background: var(--racing); border-color: var(--racing); color: #f7f1e3; }
+.btn:hover { background: var(--racing-dark); border-color: var(--racing-dark); color: #f7f1e3; box-shadow: 0 14px 30px rgba(10, 58, 38, .22); }
+.btn.ghost { background: transparent; color: var(--racing); border-color: var(--racing); }
+.btn.ghost:hover { background: var(--racing); border-color: var(--racing); color: #f7f1e3; }
+.btn.light { background: #c9a24b; border-color: #c9a24b; color: #23291f; }
+.btn.light:hover { background: transparent; color: var(--gold); border-color: var(--gold); }
+h1 em, h2 em, h3 em, .manifesto-line em, .t-name em { color: var(--racing); }
+.eyebrow { color: var(--gold); }
+.eyebrow::after { background: var(--racing); }
+.text-link, .service a, .offer-row .offer-text a { color: var(--racing); }
+.stat b { color: var(--racing); }
+.stat::before { background: var(--gold); }
+.filter-btn { border-color: var(--line); color: var(--ink); background: transparent; }
+.filter-btn:hover { border-color: var(--racing); color: var(--racing); }
+.filter-btn.active { background: var(--racing); border-color: var(--racing); color: #f7f1e3; }
+::selection { background: var(--racing); color: #f7f1e3; }
+:focus-visible { outline-color: var(--gold); }
+/* Hero: photo/video carries it; green-tinted overlay for legibility */
+.hero { background: var(--cream); }
+.hero::after { background: linear-gradient(180deg, rgba(5,46,29,.40), rgba(5,46,29,.06) 42%, rgba(5,46,29,.62)); }
+/* Marquee: cream, green italic words */
+.marquee { background: var(--cream); border-color: var(--line); }
+.marquee-track span { color: var(--racing); }
+.marquee-track i { color: var(--gold); }
+/* Pinned photos: light cream stage, faint green tint, dark green title */
+.pin-stage { background: linear-gradient(180deg, #f7f1e3, #efe6d2); }
+.pin-shade { background: radial-gradient(ellipse 62% 46% at 50% 50%, rgba(247,241,227,.78), rgba(247,241,227,0) 72%); }
+.pin-title .eyebrow { color: var(--gold); }
+.pin-title h2 { color: var(--racing-dark); text-shadow: 0 1px 24px rgba(247,241,227,.9); }
+.pin-title h2 em { color: var(--racing); }
+/* Quote + CTA bands: cream ground, photo as faint wash, green text */
+.quote-band, .cta-band { background: linear-gradient(180deg, #f1e8d4, #eadfc6); color: var(--ink); }
+.quote-band > img, .cta-band > img { opacity: .16; }
+.quote-band::after, .cta-band::after { background: linear-gradient(180deg, rgba(247,241,227,.55), rgba(10,58,38,.08)); }
+.quote-band .wrap { color: var(--ink); }
+.quote-band .quote { color: var(--racing-dark); }
+.quote-band .cite { color: var(--muted); }
+.cta-band h2 { color: var(--racing-dark); }
+.cta-band .eyebrow, .quote-band .eyebrow { color: var(--gold); }
+.cta-band .btn.light { background: var(--racing); border-color: var(--racing); color: #f7f1e3; }
+.cta-band .btn.light:hover { background: transparent; color: var(--racing); border-color: var(--racing); }
+/* Splash: cream, green name */
+.splash { background: var(--bg); }
+.splash-name { color: var(--racing); }
+.splash-sub { color: var(--gold); }
+/* Footer: beige ground, green giant links — accent, not a green block */
+.site-footer { background: linear-gradient(180deg, #efe6d2, #e9dcbf); color: var(--ink); border-top: 3px solid var(--racing); }
+.footer-giant { border-bottom-color: rgba(10, 58, 38, .25); }
+.footer-giant a { color: var(--racing); }
+.footer-giant a:hover, .footer-links a:hover { color: var(--gold); }
+.site-footer .brand-name { color: var(--racing); }
+.site-footer .brand-sub { color: var(--gold); }
+.footer-links a { color: var(--ink); }
+.footer-label { color: var(--gold); }
+.footer-bottom { border-top-color: rgba(10, 58, 38, .25); }
+.areas { color: var(--muted); }
+.copy { border-top-color: rgba(10, 58, 38, .25); color: var(--muted); }
+/* Cards/forms stay light; green only in details */
+.card, .tier, .offer-row, .month { background: var(--panel); border-color: var(--line); }
+.tier.featured { border-color: var(--racing); box-shadow: 0 24px 50px rgba(10, 58, 38, .14); }
+.tier .tag { background: var(--racing); color: #f7f1e3; }
+.price-box { background: var(--panel); border-color: rgba(10, 58, 38, .30); }
+.form input, .form select, .form textarea { background: rgba(253, 250, 242, .7); color: var(--ink); border-bottom-color: var(--line); }
+.form input:focus, .form select:focus, .form textarea:focus { border-bottom-color: var(--racing); }
+.form select option { background: var(--panel); color: var(--ink); }
+.dates a:hover { background: var(--racing); border-color: var(--racing); color: #f7f1e3; }
+#to-top { background: rgba(253, 250, 242, .94); border-color: var(--line); color: var(--racing); }
+#to-top:hover { background: var(--racing); color: #f7f1e3; }
+/* Lightbox stays dark for photo viewing */
+.lightbox { background: rgba(5, 46, 29, .97); }
+@media (max-width: 900px) {
+  .nav { background: var(--panel); border-bottom-color: var(--line); }
+}
