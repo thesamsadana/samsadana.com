@@ -216,7 +216,13 @@ if (form) {
   });
 }
 
-// Pinned two-column photo streams (homepage + portfolio)
+// Pinned two-column photo streams (homepage).
+// Counter-scroll (Samar, 2026-12-15): scrolling
+// down, the LEFT column moves DOWN and the RIGHT
+// column moves UP. Each column is taller than the
+// viewport and travels exactly its overflow, so
+// the stage stays fully covered — no empty holes
+// open at either edge. Transform-only, rAF-throttled.
 const pinSecs = document.querySelectorAll(".pin-scroll");
 if (pinSecs.length) {
   let pinTick = false;
@@ -228,15 +234,29 @@ if (pinSecs.length) {
       const colB = sec.querySelector(".pin-col.b");
       if (!colA || !colB) return;
       const total = sec.offsetHeight - vh;
-      const p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / total));
+      const p = total > 0 ? Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / total)) : 0;
       const travelA = Math.max(0, colA.scrollHeight - vh);
       const travelB = Math.max(0, colB.scrollHeight - vh);
-      colA.style.transform = "translateY(" + (-p * travelA) + "px)";
+      if (reduceMotion) {
+        // Static, centred in each column's travel.
+        colA.style.transform = "translateY(" + (-travelA / 2) + "px)";
+        colB.style.transform = "translateY(" + (-travelB / 2) + "px)";
+        return;
+      }
+      // Left: starts shifted up by its overflow, eases
+      // down to 0. Right: starts at 0, moves up.
+      colA.style.transform = "translateY(" + (-(1 - p) * travelA) + "px)";
       colB.style.transform = "translateY(" + (-p * travelB) + "px)";
     });
   };
-  window.addEventListener("scroll", () => { if (!pinTick) { pinTick = true; requestAnimationFrame(pinUpdateAll); } }, { passive: true });
-  window.addEventListener("resize", pinUpdateAll);
+  const pinQueue = () => { if (!pinTick) { pinTick = true; requestAnimationFrame(pinUpdateAll); } };
+  window.addEventListener("scroll", pinQueue, { passive: true });
+  window.addEventListener("resize", pinQueue);
+  window.addEventListener("load", pinQueue);
+  // Column height grows as lazy photos load — re-measure.
+  document.querySelectorAll(".pin-col img").forEach((img) => {
+    if (!img.complete) img.addEventListener("load", pinQueue, { once: true });
+  });
   pinUpdateAll();
 }
 
