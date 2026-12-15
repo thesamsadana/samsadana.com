@@ -2160,3 +2160,10 @@ section .wrap.center > .eyebrow.reveal.in, section .wrap.center > h2.reveal.in {
   .gallery-block .mosaic:not(.mosaic-portraits) figure:first-child { flex-basis: 100%; }
   .gallery-block .mosaic-portraits { gap: 18px; }
 }
+
+/* Separation between hero and pinned photo columns */
+.hero { margin-bottom: 64px; }
+.pin-scroll { border-top: 1px solid var(--gold); }
+@media (max-width: 767px) {
+  .hero { margin-bottom: 40px; }
+}
