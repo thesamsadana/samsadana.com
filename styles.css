@@ -1990,3 +1990,14 @@ section .wrap.center > .eyebrow.reveal.in, section .wrap.center > h2.reveal.in {
   .posts { grid-template-columns: 1fr; gap: 40px; }
   .post-photo img { max-height: 52vh; }
 }
+
+/* Portfolio gallery header gap fix (2026-12-15)
+   Chapter header sat 70px + 18px below the previous
+   gallery, leaving a large blank cream gap. Tightened
+   to a small consistent spacing; sticky offset kept. */
+.gallery-block { padding-top: 24px; }
+.gallery-block > .wrap { padding-top: 12px; margin-bottom: 26px; }
+@media (max-width: 767px) {
+  .gallery-block { padding-top: 18px; }
+  .gallery-block > .wrap { margin-bottom: 20px; }
+}
