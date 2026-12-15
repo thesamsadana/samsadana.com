@@ -90,7 +90,7 @@ const statIO = ("IntersectionObserver" in window && !reduceMotion) ? new Interse
 }, { threshold: 0.25 }) : null;
 document.querySelectorAll(".stat b").forEach((el) => { if (statIO) statIO.observe(el); });
 
-// Hero film: phones get the light cut (0.6 MB), desktops the full one
+// Hero film: self-hosted MP4 (images/hero.mp4), muted loop
 const heroVideo = document.querySelector(".hero video");
 if (heroVideo) {
   if (reduceMotion) { heroVideo.removeAttribute("autoplay"); heroVideo.pause(); }
@@ -112,6 +112,11 @@ if (heroVideo) {
     const unlock = () => { tryPlay(); window.removeEventListener("pointerdown", unlock); window.removeEventListener("touchstart", unlock); };
     window.addEventListener("pointerdown", unlock);
     window.addEventListener("touchstart", unlock);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) tryPlay(); else heroVideo.pause(); });
+      }, { threshold: 0.05 }).observe(heroVideo);
+    }
   }
 }
 
@@ -278,7 +283,7 @@ if (filterBtns.length) {
   });
 }
 
-// Hero film: hide the YouTube embed when data-saver is on (poster stays)
+// Hero film: skip the MP4 when data-saver is on (poster stays)
 if (navigator.connection && navigator.connection.saveData) {
   const hv = document.querySelector(".hero-video");
   if (hv) hv.remove();

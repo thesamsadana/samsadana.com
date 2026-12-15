@@ -23,21 +23,34 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=40">
+  <link rel="stylesheet" href="styles.css?v=41">
 </head>
 <body>
   <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html"><span class="brand-name">SAM SADANA</span><span class="brand-sub">PHOTOGRAPHY</span></a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-      <nav class="nav" id="nav">
+    <div class="wrap header-grid">
+      <nav class="nav nav-left" aria-label="Primary">
         <a href="index.html">Home</a>
         <a href="portfolio.html">Portfolio</a>
-        <a href="pricing.html" class="active">Experience</a>
+        <a href="pricing.html" class="active">Pricing</a>
+      </nav>
+      <a class="brand" href="index.html" aria-label="Sam Sadana Photography — home"><span class="brand-name">SAM SADANA</span><span class="brand-sub"><i></i>PHOTOGRAPHY<i></i></span></a>
+      <div class="header-right">
+        <nav class="nav nav-right" aria-label="More">
         <a href="about.html">About</a>
         <a href="journal.html">Journal</a>
         <a href="planners.html">For Planners</a>
-        <a class="btn" href="enquire.html">Inquire</a>
+        </nav>
+        <a class="btn header-enquire" href="enquire.html">Enquire</a>
+      </div>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav nav-mobile" id="nav" aria-label="Mobile">
+        <a href="index.html">Home</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="pricing.html" class="active">Pricing</a>
+        <a href="about.html">About</a>
+        <a href="journal.html">Journal</a>
+        <a href="planners.html">For Planners</a>
+        <a class="btn" href="enquire.html">Enquire</a>
       </nav>
     </div>
   </header>
@@ -183,6 +196,6 @@
     </div>
   </footer>
   <div class="lightbox" id="lightbox"><img alt="" loading="lazy" decoding="async"></div>
-  <script src="script.js?v=30"></script>
+  <script src="script.js?v=31"></script>
 </body>
 </html>
