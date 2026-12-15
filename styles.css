@@ -2015,3 +2015,15 @@ section .wrap.center > .eyebrow.reveal.in, section .wrap.center > h2.reveal.in {
 @media (max-width: 1180px) {
   .header-grid .nav, .header-grid .header-right { gap: 12px; }
 }
+
+/* Gallery header gap: close for real (2026-12-15).
+   Stack was block padding 24 + header padding 12 = 36px
+   of blank cream above the eyebrow (88px pre-v45, which
+   is what Samar's screenshot showed). Now 8 + 10 = 18px
+   total, header bottom margin tightened too. */
+.gallery-block { padding-top: 8px; }
+.gallery-block > .wrap { padding-top: 10px; padding-bottom: 10px; margin-bottom: 18px; }
+@media (max-width: 767px) {
+  .gallery-block { padding-top: 6px; }
+  .gallery-block > .wrap { margin-bottom: 14px; }
+}
