@@ -1435,3 +1435,32 @@ h1 em, h2 em, h3 em, .manifesto-line em, .t-name em { color: var(--racing); }
 @media (max-width: 900px) {
   .nav { background: var(--panel); border-bottom-color: var(--line); }
 }
+
+/* ————————————————————————————————————————
+   Portrait photos restored, grouped (2026-12-14)
+   Samar: portraits back in each section, all
+   together BEFORE the landscape photos, not
+   mixed. Uniform capped height, full frame,
+   nothing cut out, smaller than before.
+   ———————————————————————————————————————— */
+.gallery-block .mosaic-portraits {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 22px; max-width: 1240px; margin-bottom: 34px;
+}
+.gallery-block .mosaic-portraits figure img {
+  max-height: 48vh; width: auto; max-width: 100%;
+  margin-inline: auto;
+}
+@media (max-width: 1100px) {
+  .gallery-block .mosaic-portraits {
+    grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px;
+  }
+  .gallery-block .mosaic-portraits figure img { max-height: 44vh; }
+}
+@media (max-width: 767px) {
+  .gallery-block .mosaic-portraits {
+    grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+    margin-bottom: 24px;
+  }
+  .gallery-block .mosaic-portraits figure img { max-height: 36vh; }
+}
