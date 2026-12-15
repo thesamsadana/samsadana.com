@@ -1464,3 +1464,50 @@ h1 em, h2 em, h3 em, .manifesto-line em, .t-name em { color: var(--racing); }
   }
   .gallery-block .mosaic-portraits figure img { max-height: 36vh; }
 }
+
+/* ————————————————————————————————————————
+   Portrait block: centred flex, no empty space
+   (2026-12-14) Samar: a lone portrait sat
+   top-left with a huge empty area to its
+   right. Portraits now flow in centred rows:
+   1 portrait sits centred, every row (incl.
+   the last) is centred, no empty grid cells.
+   Full frame, nothing cut out.
+   ———————————————————————————————————————— */
+.gallery-block .mosaic-portraits {
+  display: flex; flex-wrap: wrap;
+  justify-content: center; align-items: flex-start;
+  gap: 22px; max-width: 1240px;
+  margin-inline: auto; margin-bottom: 34px;
+}
+.gallery-block .mosaic-portraits figure {
+  flex: 0 1 auto; margin: 0; text-align: center;
+}
+.gallery-block .mosaic-portraits figure img {
+  width: auto; height: auto;
+  max-height: 52vh; max-width: min(300px, 80vw);
+  object-fit: contain; display: block; margin-inline: auto;
+}
+/* A single portrait: centred and a touch taller,
+   still fitting the screen */
+.gallery-block .mosaic-portraits figure:only-child img {
+  max-height: 58vh; max-width: min(380px, 86vw);
+}
+@media (max-width: 1100px) {
+  .gallery-block .mosaic-portraits { gap: 18px; }
+  .gallery-block .mosaic-portraits figure img {
+    max-height: 46vh; max-width: min(260px, 42vw);
+  }
+  .gallery-block .mosaic-portraits figure:only-child img {
+    max-height: 54vh; max-width: min(340px, 80vw);
+  }
+}
+@media (max-width: 767px) {
+  .gallery-block .mosaic-portraits { gap: 14px; margin-bottom: 24px; }
+  .gallery-block .mosaic-portraits figure img {
+    max-height: 38vh; max-width: 42vw;
+  }
+  .gallery-block .mosaic-portraits figure:only-child img {
+    max-height: 50vh; max-width: 78vw;
+  }
+}
