@@ -1916,3 +1916,118 @@ h1 em, h2 em, h3 em, .manifesto-line em, .t-name em { color: var(--racing); }
   .pin-col.a { width: 44%; left: 1%; }
   .pin-col.b { width: 38%; right: 1%; }
 }
+
+/* ————————————————————————————————————————
+   Portfolio pop-out animation (Samar,
+   2026-12-14 23:29 EST): photos distributed
+   like they're popping out — layered overlap,
+   scroll-reveal, parallax drift, hover lift.
+   COLOURS LOCKED: shadow uses only the
+   existing racing-green rgba already in this
+   file; no new colour values anywhere.
+   Dense packing: tight gaps + overlap, no
+   stranded photos, no empty areas.
+   ———————————————————————————————————————— */
+
+/* Tighter, denser packing — overlap does the
+   talking, gaps stay small and even */
+.gallery-block .mosaic:not(.mosaic-portraits) {
+  gap: 30px 16px;
+  padding-top: 34px;
+}
+.gallery-block .mosaic-portraits {
+  gap: 26px 14px;
+  padding-top: 30px;
+}
+/* Halve the old vertical offsets so rows pack */
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+2) { margin-top: 34px; }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+4) { margin-top: 22px; }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+6) { margin-top: 16px; }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+9) { margin-top: 38px; }
+.gallery-block .mosaic-portraits figure:nth-child(3n+2) { margin-bottom: 18px; }
+.gallery-block .mosaic-portraits figure:nth-child(4n+3) { margin-bottom: 8px; }
+
+/* Layering: every frame sits in a depth layer,
+   neighbours overlap instead of leaving gaps */
+.gallery-block .mosaic figure { position: relative; }
+.gallery-block .mosaic figure:nth-child(5n+1) { z-index: 3; }
+.gallery-block .mosaic figure:nth-child(5n+2) { z-index: 5; }
+.gallery-block .mosaic figure:nth-child(5n+3) { z-index: 2; }
+.gallery-block .mosaic figure:nth-child(5n+4) { z-index: 4; }
+.gallery-block .mosaic figure:nth-child(5n+5) { z-index: 1; }
+
+/* Pop-out scale: some frames break their cell
+   edges and overlap the photos beside them */
+.gallery-block .mosaic figure img {
+  box-shadow: 0 18px 38px -18px rgba(10, 58, 38, .25);
+  transition: transform .55s cubic-bezier(.19,1,.22,1), box-shadow .55s cubic-bezier(.19,1,.22,1);
+  will-change: transform;
+}
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(7n+2) img { transform: scale(1.045) rotate(-1.4deg); }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(7n+5) img { transform: scale(1.06) rotate(1.2deg); }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(7n+7) img { transform: scale(1.03) translateY(-8px); }
+.gallery-block .mosaic-portraits figure:nth-child(4n+2) img { transform: scale(1.05) rotate(-1.6deg); }
+.gallery-block .mosaic-portraits figure:nth-child(4n+4) img { transform: scale(1.04) rotate(1.4deg); }
+
+/* Scroll-reveal: rise, scale and un-rotate
+   into place, staggered by JS delay */
+.gallery-block .mosaic figure.reveal {
+  opacity: 0;
+  transform: translateY(72px) scale(.9) rotate(-2.4deg);
+  transition: opacity .9s cubic-bezier(.19,1,.22,1), transform .9s cubic-bezier(.19,1,.22,1);
+}
+.gallery-block .mosaic figure:nth-child(even).reveal {
+  transform: translateY(72px) scale(.9) rotate(2.4deg);
+}
+.gallery-block .mosaic figure.reveal.in {
+  opacity: 1;
+  transform: translateY(var(--py, 0px)) scale(1) rotate(0deg);
+  /* parallax updates glide instead of jumping */
+  transition: opacity .9s cubic-bezier(.19,1,.22,1), transform .35s cubic-bezier(.19,1,.22,1);
+}
+
+/* Slow float on select frames — alive, not busy */
+@keyframes pop-float {
+  0%, 100% { transform: translateY(0) rotate(-1.2deg) scale(1.03); }
+  50% { transform: translateY(-10px) rotate(1.2deg) scale(1.05); }
+}
+.gallery-block .mosaic figure:nth-child(11n+4) img {
+  animation: pop-float 7s ease-in-out infinite;
+}
+.gallery-block .mosaic figure:nth-child(13n+8) img {
+  animation: pop-float 9s ease-in-out -3s infinite reverse;
+}
+
+/* Hover pop: lift above neighbours, straighten,
+   grow, deeper shadow */
+@media (hover: hover) and (pointer: fine) {
+  .gallery-block .mosaic figure:hover { z-index: 40; }
+  .gallery-block .mosaic figure:hover img {
+    transform: scale(1.09) rotate(0deg) translateY(-6px);
+    box-shadow: 0 34px 60px -22px rgba(10, 58, 38, .25);
+    animation: none;
+  }
+}
+
+/* Tablet / mobile: same pop, gentler travel */
+@media (max-width: 1100px) {
+  .gallery-block .mosaic:not(.mosaic-portraits) { gap: 26px 14px; }
+  .gallery-block .mosaic figure.reveal { transform: translateY(48px) scale(.93) rotate(-1.6deg); }
+  .gallery-block .mosaic figure:nth-child(even).reveal { transform: translateY(48px) scale(.93) rotate(1.6deg); }
+  .gallery-block .mosaic figure.reveal.in { transform: translateY(var(--py, 0px)) scale(1) rotate(0deg); }
+}
+@media (max-width: 767px) {
+  .gallery-block .mosaic:not(.mosaic-portraits) { gap: 22px 10px; padding-top: 22px; }
+  .gallery-block .mosaic-portraits { gap: 20px 10px; padding-top: 20px; }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(5n+2) { margin-top: 18px; }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(5n+4) { margin-top: 14px; }
+}
+
+/* Reduced motion: everything still, fully visible */
+@media (prefers-reduced-motion: reduce) {
+  .gallery-block .mosaic figure.reveal,
+  .gallery-block .mosaic figure.reveal.in {
+    opacity: 1; transform: none; transition: none;
+  }
+  .gallery-block .mosaic figure img { animation: none; transition: none; }
+}
