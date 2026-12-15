@@ -1950,3 +1950,43 @@ section .wrap.center > .eyebrow.reveal.in, section .wrap.center > h2.reveal.in {
   .known-grid { grid-template-columns: 1fr; gap: 26px; }
   .known-grid .known-hero { grid-row: auto; }
 }
+
+
+/* Journal full-width grid fix (2026-12-15)
+   Hero bleed-grid was 3 columns with span2 = 2/3 width,
+   leaving the right third empty; posts sat in a 760px
+   narrow wrap. Both now fill the container. */
+.journal-hero-grid {
+  width: min(1240px, calc(100% - 52px)); max-width: none;
+  margin-inline: auto; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px; align-items: start;
+}
+.journal-hero-grid figure, .journal-hero-grid figure.span2 {
+  grid-column: auto; margin: 0; min-width: 0; text-align: center;
+}
+.journal-hero-grid figure img, .journal-hero-grid figure.span2 img {
+  width: 100%; max-width: 100%; height: auto; max-height: 46vh;
+  object-fit: contain; display: block; margin-inline: auto;
+}
+.posts {
+  width: 100%; max-width: none; margin: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px 28px; align-items: start; text-align: left;
+}
+.post {
+  display: block; padding: 0 0 8px; border-top: 0; min-width: 0;
+}
+.post time { display: block; margin-bottom: 12px; padding-top: 0; }
+.post-photo { margin: 0 0 16px; }
+.post-photo img {
+  width: 100%; height: auto; max-height: 320px;
+  object-fit: contain; display: block;
+}
+@media (max-width: 1100px) {
+  .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .journal-hero-grid { grid-template-columns: 1fr; width: calc(100% - 40px); }
+  .posts { grid-template-columns: 1fr; gap: 40px; }
+  .post-photo img { max-height: 52vh; }
+}
