@@ -1805,3 +1805,26 @@ section .wrap.center > .eyebrow.reveal.in, section .wrap.center > h2.reveal.in {
 @media (prefers-reduced-motion: reduce) {
   .hero-video { display: none; }
 }
+
+/* Journal entries with photographs (2026-12-15) */
+.post-photo { margin: 0 0 18px; }
+.post-photo img { width: 100%; height: auto; max-height: 440px; object-fit: contain; display: block; }
+.post-loc { font-size: .68rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); margin: 0 0 8px; }
+
+/* Known for — large editorial trio (2026-12-15) */
+.known-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; margin: 54px 0 18px; text-align: left; align-items: start; }
+.known-grid figure { margin: 0; overflow: visible; }
+.known-grid figure:nth-child(1), .known-grid figure:nth-child(3) { margin-top: 0; }
+.known-grid .known-hero { grid-row: span 2; }
+.known-grid img { width: 100%; height: auto; object-fit: contain; display: block; transition: transform .6s ease, box-shadow .6s ease; }
+.known-grid figure:hover img { transform: translateY(-6px); box-shadow: 0 28px 54px rgba(30,26,21,.20); }
+.known-grid figcaption { display: flex; align-items: baseline; gap: 14px; padding-top: 14px; font-family: var(--serif); font-size: 1.35rem; letter-spacing: .02em; text-transform: none; color: var(--ink); text-align: left; }
+.known-grid figcaption span { font-family: var(--sans); font-size: .68rem; letter-spacing: .3em; color: var(--gold); }
+.known-pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 44px; text-align: left; }
+.known-pillars .pillar { border-top: 1px solid var(--gold); padding-top: 20px; transition: transform .45s ease; }
+.known-pillars .pillar:hover { transform: translateY(-4px); }
+.known-pillars .pillar h3 { font-size: 1.55rem; margin: 0 0 10px; }
+@media (max-width: 900px) { .known-pillars { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 767px) { .known-grid { grid-template-columns: 1fr; } .known-grid .known-hero { grid-row: auto; } }
+@media (max-width: 520px) { .known-pillars { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .known-grid img, .known-pillars .pillar { transition: none; } .known-grid figure:hover img, .known-pillars .pillar:hover { transform: none; } }
