@@ -1232,3 +1232,78 @@ body { color: var(--ink); }
   .pin-col img { max-height: 42vh; }
   .pin-col.b img { max-height: 36vh; }
 }
+
+/* ————————————————————————————————————————
+   Smaller previews + sharper images (2026-12-14)
+   Portrait photos were still too big on a 27-inch
+   monitor. Everything shrinks further, full frame,
+   nothing cut out, light cream primary with the
+   darker racing green accent kept as-is.
+   ———————————————————————————————————————— */
+/* Portfolio: 4 per row desktop, 50vh cap */
+.gallery-block .mosaic {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px; max-width: 1240px;
+}
+.gallery-block .mosaic figure img { max-height: 50vh; }
+/* Bleed grids + homepage wall */
+.bleed-grid, .wall, .wall-big { max-width: 1100px; gap: 22px; }
+.bleed-grid figure img { max-height: 46vh; }
+.bleed-grid figure.span2 img { max-height: 54vh; }
+.wall figure img, .wall-big figure img, .wall-big > img { max-height: 48vh; }
+/* Pinned columns */
+.pin-col { width: 30%; }
+.pin-col.a { left: 5%; }
+.pin-col.b { right: 5%; }
+.pin-col img { max-height: 46vh; }
+.pin-col.b img { max-height: 40vh; }
+/* Collage / trio / split */
+.collage { max-width: 720px; }
+.collage > img { max-height: 54vh; }
+.collage .over { width: 36%; max-height: 30vh; }
+.trio { max-width: 960px; gap: 20px; }
+.trio img { max-height: 46vh; }
+.split img { max-height: 56vh; }
+/* Single / row / service / offer */
+.page-photo, .wide-photo, .bleed-wide {
+  max-width: min(860px, 100%); max-height: 56vh;
+}
+.photo-row { max-width: 960px; gap: 20px; }
+.photo-row img { max-height: 40vh; }
+.service img { max-height: 32vh; }
+.offer-row img { max-width: min(480px, 100%); max-height: 52vh; }
+
+@media (max-width: 1100px) {
+  .gallery-block .mosaic {
+    grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+  }
+  .gallery-block .mosaic figure img { max-height: 46vh; }
+  .bleed-grid, .wall, .wall-big {
+    grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+  }
+  .bleed-grid figure img, .wall figure img,
+  .wall-big figure img, .wall-big > img { max-height: 44vh; }
+  .bleed-grid figure.span2 img { max-height: 50vh; }
+  .pin-col { width: 36%; }
+  .pin-col img { max-height: 42vh; }
+  .pin-col.b img { max-height: 36vh; }
+}
+@media (max-width: 767px) {
+  .gallery-block .mosaic, .bleed-grid, .wall, .wall-big {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+  }
+  .gallery-block .mosaic figure img { max-height: 40vh; }
+  .bleed-grid figure img, .wall figure img,
+  .wall-big figure img, .wall-big > img { max-height: 38vh; }
+  .bleed-grid figure.span2 img { max-height: 46vh; }
+  .trio img { max-height: 36vh; }
+  .collage > img { max-height: 48vh; }
+  .collage .over { max-height: 24vh; }
+  .split img { max-height: 52vh; }
+  .page-photo, .wide-photo, .bleed-wide { max-height: 50vh; }
+  .photo-row img { max-height: 32vh; }
+  .offer-row img { max-height: 46vh; }
+  .pin-col { width: 42%; }
+  .pin-col img { max-height: 38vh; }
+  .pin-col.b img { max-height: 32vh; }
+}
