@@ -2027,3 +2027,96 @@ section .wrap.center > .eyebrow.reveal.in, section .wrap.center > h2.reveal.in {
   .gallery-block { padding-top: 6px; }
   .gallery-block > .wrap { margin-bottom: 14px; }
 }
+
+/* Portfolio mosaic tightened (2026-12-15).
+   Screenshot defect: wide cream column between the two
+   landscape photos and photos not filling the width.
+   Causes: 1240px cap on a wide monitor, 22-26px gutters,
+   and img max-height:55vh letterboxing inside its figure
+   (object-fit:contain in a capped box = cream inside the
+   frame). Fix: wider container, 14px gutters, no height
+   cap so every photo fills its figure edge to edge at
+   natural aspect (full frame, nothing cropped), bases
+   recalculated so each row sums to exactly 100%.
+   Sticky gallery header: top 100px under a 96px site
+   header left a 4px slot where photos peeked through;
+   now flush (95px, 1px overlap, opaque bg). Header
+   block padding/margin tightened. Colours locked:
+   no new colour values. */
+.gallery-block .mosaic:not(.mosaic-portraits) {
+  gap: 14px;
+  max-width: min(1480px, calc(100% - 32px));
+}
+.gallery-block .mosaic:not(.mosaic-portraits) figure {
+  flex: 0 1 calc(33.333% - 10px);
+}
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+2) { flex-basis: calc(58% - 6px); }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+3) { flex-basis: calc(42% - 8px); }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+7) { flex-basis: calc(42% - 8px); }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+8) { flex-basis: calc(58% - 6px); }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+9),
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+1) { flex-basis: calc(50% - 7px); }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:first-child { flex-basis: 100%; }
+.gallery-block .mosaic figure img {
+  width: 100%; height: auto; max-height: none;
+}
+.gallery-block .mosaic:not(.mosaic-portraits) figure:first-child img {
+  width: 100%; max-width: none; margin-inline: 0;
+}
+.gallery-block .mosaic-portraits {
+  gap: 14px;
+  max-width: min(1480px, calc(100% - 32px));
+  margin-bottom: 14px;
+}
+.gallery-block .mosaic-portraits figure img {
+  height: 52vh; max-width: min(380px, 86vw);
+}
+.gallery-block .mosaic-portraits figure:only-child img {
+  height: 62vh; max-width: min(460px, 90vw);
+}
+.gallery-block > .wrap {
+  top: 95px; padding-top: 8px; padding-bottom: 8px;
+  margin-bottom: 14px; background: var(--bg);
+}
+@media (max-width: 1100px) {
+  .gallery-block .mosaic:not(.mosaic-portraits) figure { flex-basis: calc(50% - 7px); }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+2),
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+8) { flex-basis: calc(58% - 6px); }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+3),
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+7) { flex-basis: calc(42% - 8px); }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:first-child { flex-basis: 100%; }
+  .gallery-block .mosaic-portraits figure img { height: 46vh; }
+}
+@media (max-width: 900px) {
+  .gallery-block > .wrap { top: 81px; }
+}
+@media (max-width: 767px) {
+  .gallery-block .mosaic:not(.mosaic-portraits) {
+    gap: 12px; max-width: calc(100% - 20px);
+  }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure { flex-basis: calc(50% - 6px); }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+2),
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+8) { flex-basis: 100%; }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+3),
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+7) { flex-basis: calc(50% - 6px); }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:first-child { flex-basis: 100%; }
+  .gallery-block .mosaic-portraits {
+    gap: 12px; max-width: calc(100% - 20px); margin-bottom: 12px;
+  }
+  .gallery-block .mosaic-portraits figure img {
+    height: 40vh; max-width: 46vw;
+  }
+  .gallery-block .mosaic-portraits figure:only-child img {
+    height: 54vh; max-width: 86vw;
+  }
+  .gallery-block > .wrap { margin-bottom: 12px; }
+}
+/* Hero opener: capped by height but box fits the photo
+   (width auto), so no letterbox cream inside the frame. */
+.gallery-block .mosaic:not(.mosaic-portraits) figure:first-child { text-align: center; }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:first-child img {
+  width: auto; max-width: 100%; max-height: 72vh; margin-inline: auto;
+}
+@media (max-width: 767px) {
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:first-child img { max-height: 52vh; }
+}
