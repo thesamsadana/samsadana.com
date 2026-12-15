@@ -1690,7 +1690,7 @@ section .wrap.center > .eyebrow.reveal.in, section .wrap.center > h2.reveal.in {
    gaps, counter-scroll (Samar, 2026-12-15:
    photos really small, make them a bit larger
    so space in between is really less; left side
-   goes down, right side goes up while scrolling
+   goes up, right side goes down while scrolling
    down). Columns widened 30% -> 46% each, side
    margins 5% -> 1%, centre gap 30% -> 6%,
    photo gutter 10px -> 12px consistent.

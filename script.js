@@ -218,8 +218,9 @@ if (form) {
 
 // Pinned two-column photo streams (homepage).
 // Counter-scroll (Samar, 2026-12-15): scrolling
-// down, the LEFT column moves DOWN and the RIGHT
-// column moves UP. Each column is taller than the
+// down, the LEFT column moves UP and the RIGHT
+// column moves DOWN (Samar corrected direction
+// 2026-12-15 with screenshot). Each column is taller than the
 // viewport and travels exactly its overflow, so
 // the stage stays fully covered — no empty holes
 // open at either edge. Transform-only, rAF-throttled.
@@ -243,10 +244,10 @@ if (pinSecs.length) {
         colB.style.transform = "translateY(" + (-travelB / 2) + "px)";
         return;
       }
-      // Left: starts shifted up by its overflow, eases
-      // down to 0. Right: starts at 0, moves up.
-      colA.style.transform = "translateY(" + (-(1 - p) * travelA) + "px)";
-      colB.style.transform = "translateY(" + (-p * travelB) + "px)";
+      // Left: starts at 0, moves up. Right: starts
+      // shifted up by its overflow, moves down to 0.
+      colA.style.transform = "translateY(" + (-p * travelA) + "px)";
+      colB.style.transform = "translateY(" + (-(1 - p) * travelB) + "px)";
     });
   };
   const pinQueue = () => { if (!pinTick) { pinTick = true; requestAnimationFrame(pinUpdateAll); } };
