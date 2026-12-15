@@ -1513,521 +1513,122 @@ h1 em, h2 em, h3 em, .manifesto-line em, .t-name em { color: var(--racing); }
 }
 
 /* ————————————————————————————————————————
-   Abstract frames (Samar, 2026-12-14 23:22 EST)
-   "the frame can be any shape... make sure the
-   subject is always in there completely... make
-   it abstract, creative, not boring"
-   Shape system: arches, pills, asymmetric
-   corners, gentle blobs/ovals, slight tilts,
-   staggered rhythm. Subject safety: shapes only
-   trim corners/edges of the full-frame photo —
-   radii are elliptical and capped so the central
-   subject area is never touched; no object-fit
-   cover, no aggressive clip-paths. Lightbox
-   still shows the full uncropped photo.
+   Portfolio: clean editorial chapters
+   (Samar, 2026-12-14 23:32 EST: undo the
+   weirdness, NO SHAPES anymore, make the
+   portfolio interesting; homepage and other
+   pages untouched / restored to pre-shape
+   state). Scoped to .gallery-block only.
+   Interest comes from chapter structure,
+   varied photo sizes and gentle motion —
+   clean rectangles, subtle 6px radius,
+   no tilts, no overlap, no parallax/float.
+   Colours unchanged.
    ———————————————————————————————————————— */
 
-/* Shared frame treatment */
-.gallery-block .mosaic figure,
-.gallery-block .mosaic-portraits figure,
-.bleed-grid figure, .wall figure, .wall-big figure,
-.trio figure, .photo-row figure { overflow: visible; }
-.gallery-block .mosaic figure img,
-.gallery-block .mosaic-portraits figure img,
-.bleed-grid figure img, .wall figure img, .wall-big figure img,
-.trio img, .photo-row img, .service img, .offer-row img,
-.collage > img, .collage .over, .split img,
-.page-photo, .wide-photo, .bleed-wide, .pin-col img {
-  box-shadow: 0 18px 38px rgba(10, 58, 38, .14),
-              0 0 0 1px rgba(163, 126, 44, .28);
-  transition: transform .45s ease, box-shadow .45s ease;
+/* Chapter header: sticks while its gallery scrolls */
+.gallery-block { padding-top: 70px; }
+.gallery-block > .wrap {
+  position: sticky; top: 78px; z-index: 5;
+  max-width: none; background: var(--bg);
+  padding-top: 18px; padding-bottom: 14px;
+  border-top: 1px solid rgba(163, 126, 44, .45);
+  border-bottom: 1px solid rgba(163, 126, 44, .28);
+  margin-bottom: 38px;
+}
+.gallery-block h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); margin-bottom: 6px; }
+.gallery-block .gallery-story { font-size: 1.02rem; margin-bottom: 4px; }
+
+/* Portraits first: clean uniform-height centred strip */
+.gallery-block .mosaic-portraits {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  align-items: flex-start; gap: 20px;
+  max-width: 1240px; margin-inline: auto; margin-bottom: 44px;
+}
+.gallery-block .mosaic-portraits figure {
+  flex: 0 1 auto; margin: 0; overflow: hidden; border-radius: 6px;
+}
+.gallery-block .mosaic-portraits figure img {
+  width: auto; height: 46vh; max-width: min(320px, 80vw);
+  object-fit: contain; display: block; border-radius: 6px;
+}
+.gallery-block .mosaic-portraits figure:only-child img {
+  height: 54vh; max-width: min(380px, 86vw);
 }
 
-/* — Portfolio landscapes: 8-step shape cycle — */
-.gallery-block .mosaic:not(.mosaic-portraits) { gap: 34px 26px; padding-top: 12px; }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+1) img {
-  border-radius: 46% 46% 16px 16px / 30% 30% 16px 16px; }            /* arch */
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+2) img {
-  border-radius: 90px 14px 90px 14px; }                               /* asymmetric */
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+3) img {
-  border-radius: 14px 90px 14px 90px; }                               /* asymmetric, mirrored */
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+4) img {
-  border-radius: 38% 62% 55% 45% / 42% 38% 62% 58%; }                 /* gentle blob */
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+5) img {
-  border-radius: 16px 16px 46% 46% / 16px 16px 30% 30%; }            /* inverted arch */
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+6) img {
-  border-radius: 60px; }                                              /* soft pill-ish */
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+7) img {
-  border-radius: 50% 50% 50% 50% / 38% 38% 38% 38%; }                 /* oval */
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+8) img {
-  border-radius: 22px 110px 22px 22px; }                              /* one sweeping corner */
-/* Staggered rhythm + size variation (bounded) */
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(4n+2) { transform: translateY(14px); }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(4n+4) { transform: translateY(-8px); }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(6n+3) img { width: 92%; }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(6n+5) img { width: 96%; }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(7n+4) img { transform: rotate(-1.4deg); }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(7n+6) img { transform: rotate(1.2deg); }
-
-/* — Portfolio portraits: pill / arch / blob cycle — */
-.gallery-block .mosaic-portraits { gap: 26px; padding-top: 8px; }
-.gallery-block .mosaic-portraits figure:nth-child(5n+1) img {
-  border-radius: 999px 999px 20px 20px; }                             /* tall arch */
-.gallery-block .mosaic-portraits figure:nth-child(5n+2) img {
-  border-radius: 999px; }                                             /* pill */
-.gallery-block .mosaic-portraits figure:nth-child(5n+3) img {
-  border-radius: 110px 18px 110px 18px; }                             /* asymmetric */
-.gallery-block .mosaic-portraits figure:nth-child(5n+4) img {
-  border-radius: 46% 54% 52% 48% / 38% 42% 58% 62%; }                 /* gentle blob */
-.gallery-block .mosaic-portraits figure:nth-child(5n+5) img {
-  border-radius: 18px 110px 18px 110px; }                             /* asymmetric, mirrored */
-.gallery-block .mosaic-portraits figure:nth-child(3n+2) { transform: translateY(12px); }
-.gallery-block .mosaic-portraits figure:nth-child(4n+3) img { transform: rotate(1.3deg); }
-.gallery-block .mosaic-portraits figure:nth-child(4n+1) img { transform: rotate(-1.1deg); }
-
-/* Hover: straighten + lift (desktop pointers only) */
-@media (hover: hover) {
-  .gallery-block .mosaic figure img:hover,
-  .gallery-block .mosaic-portraits figure img:hover,
-  .bleed-grid figure img:hover, .wall figure img:hover,
-  .trio img:hover, .photo-row img:hover {
-    transform: rotate(0deg) scale(1.02);
-    box-shadow: 0 26px 52px rgba(10, 58, 38, .20),
-                0 0 0 1px rgba(163, 126, 44, .45);
-  }
-}
-
-/* — Homepage + inner pages — */
-/* Trio: arch centre, asymmetric sides, centre lifted */
-.trio figure:nth-child(1) img { border-radius: 90px 16px 90px 16px; transform: rotate(-1.2deg); }
-.trio figure:nth-child(2) img { border-radius: 46% 46% 16px 16px / 30% 30% 16px 16px; }
-.trio figure:nth-child(2) { transform: translateY(-14px); }
-.trio figure:nth-child(3) img { border-radius: 16px 90px 16px 90px; transform: rotate(1.2deg); }
-/* Collage: arch main, blob overlap tilted */
-.collage > img { border-radius: 44% 44% 20px 20px / 26% 26% 20px 20px; }
-.collage .over {
-  border-radius: 42% 58% 55% 45% / 45% 40% 60% 55%;
-  transform: rotate(-2deg);
-  box-shadow: 0 22px 44px rgba(10, 58, 38, .22),
-              0 0 0 3px var(--bg, #f7f1e3);
-}
-/* Split + single photos */
-.split img { border-radius: 120px 20px 120px 20px; }
-.page-photo, .bleed-wide { border-radius: 40% 40% 18px 18px / 22% 22% 18px 18px; }
-.wide-photo { border-radius: 18px 120px 18px 120px; }
-/* Bleed grids / wall (about, journal): same cycle, gentler */
-.bleed-grid, .wall, .wall-big { gap: 32px 24px; padding-top: 10px; }
-.bleed-grid figure:nth-child(4n+1) img, .wall figure:nth-child(4n+1) img {
-  border-radius: 44% 44% 16px 16px / 28% 28% 16px 16px; }
-.bleed-grid figure:nth-child(4n+2) img, .wall figure:nth-child(4n+2) img {
-  border-radius: 84px 14px 84px 14px; }
-.bleed-grid figure:nth-child(4n+3) img, .wall figure:nth-child(4n+3) img {
-  border-radius: 14px 84px 14px 84px; }
-.bleed-grid figure:nth-child(4n+4) img, .wall figure:nth-child(4n+4) img {
-  border-radius: 36% 64% 54% 46% / 40% 36% 64% 60%; }
-.bleed-grid figure:nth-child(3n+2), .wall figure:nth-child(3n+2) { transform: translateY(12px); }
-.wall-big figure img, .wall-big > img {
-  border-radius: 42% 42% 18px 18px / 24% 24% 18px 18px; }
-/* Photo row / service / offer */
-.photo-row figure:nth-child(3n+1) img, .photo-row > img:nth-of-type(3n+1) {
-  border-radius: 999px 999px 16px 16px; }
-.photo-row figure:nth-child(3n+2) img, .photo-row > img:nth-of-type(3n+2) {
-  border-radius: 70px 14px 70px 14px; }
-.photo-row figure:nth-child(3n+3) img, .photo-row > img:nth-of-type(3n+3) {
-  border-radius: 14px 70px 14px 70px; }
-.service img { border-radius: 44% 44% 16px 16px / 26% 26% 16px 16px; }
-.offer-row img { border-radius: 110px 20px 110px 20px; }
-.offer-row:nth-of-type(even) img { border-radius: 20px 110px 20px 110px; }
-/* Pinned scrolling columns: alternating arch / asymmetric, slight tilt */
-.pin-col img { border-radius: 42% 42% 16px 16px / 24% 24% 16px 16px; }
-.pin-col img:nth-of-type(even) { border-radius: 80px 16px 80px 16px; }
-.pin-col.a img { transform: rotate(-1deg); }
-.pin-col.b img { transform: rotate(1deg); }
-
-@media (max-width: 767px) {
-  .gallery-block .mosaic:not(.mosaic-portraits) { gap: 24px 16px; }
-  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(4n+2) { transform: translateY(8px); }
-  .gallery-block .mosaic-portraits figure:nth-child(3n+2) { transform: translateY(7px); }
-  .trio figure:nth-child(2) { transform: translateY(-8px); }
-  .bleed-grid figure:nth-child(3n+2), .wall figure:nth-child(3n+2) { transform: translateY(7px); }
-  .collage .over { transform: rotate(-1.4deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .gallery-block .mosaic figure img,
-  .gallery-block .mosaic-portraits figure img,
-  .bleed-grid figure img, .wall figure img, .trio img { transition: none; }
-}
-
-/* ————————————————————————————————————————
-   BOLD abstract layout v2 (Samar, 2026-12-14
-   23:24 EST): "the grid is so boring, I want
-   to make it abstract... keep those colors.
-   Don't change them at all, in any case."
-   COLOURS LOCKED: this block contains no colour
-   values at all — layout, shape and size only.
-   The earlier shadow/ring treatment is removed
-   so the colour impression is exactly as before.
-   Subject safety: shapes trim corners/edges
-   only; no object-fit cover; lightbox full photo.
-   ———————————————————————————————————————— */
-
-/* Remove shadow/ring from the previous pass */
-.gallery-block .mosaic figure img,
-.gallery-block .mosaic-portraits figure img,
-.bleed-grid figure img, .wall figure img, .wall-big figure img,
-.trio img, .photo-row img, .service img, .offer-row img,
-.collage > img, .collage .over, .split img,
-.page-photo, .wide-photo, .bleed-wide, .pin-col img {
-  box-shadow: none;
-}
-
-/* —— Portfolio landscapes: 12-column editorial
-   collage. Rows break 7+5 / 4+4+4 / 5+7 / 6+6,
-   figures offset vertically, aligned left,
-   centre and right in turn — no uniform grid. —— */
+/* Landscapes: editorial flow, varied widths, packed + centred */
 .gallery-block .mosaic:not(.mosaic-portraits) {
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-auto-flow: dense;
-  gap: 44px 28px;
-  max-width: 1280px;
-  padding-top: 26px;
+  display: flex; flex-wrap: wrap; justify-content: center;
+  align-items: flex-start; gap: 26px 22px;
+  max-width: 1240px; margin-inline: auto;
 }
 .gallery-block .mosaic:not(.mosaic-portraits) figure {
-  grid-column: span 4;
-  margin: 0;
+  margin: 0; overflow: hidden; border-radius: 6px;
+  flex: 0 1 calc(33.333% - 15px);
 }
-.gallery-block .mosaic:not(.mosaic-portraits) figure img {
-  width: 100%;
-  max-height: 55vh;
+/* Wide / narrow rhythm */
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+2) { flex-basis: calc(58% - 11px); }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+3) { flex-basis: calc(42% - 11px); }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+7) { flex-basis: calc(42% - 11px); }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+8) { flex-basis: calc(58% - 11px); }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+9) { flex-basis: calc(50% - 11px); }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+1) { flex-basis: calc(50% - 11px); }
+/* Hero opener: first landscape opens the chapter wide */
+.gallery-block .mosaic:not(.mosaic-portraits) figure:first-child {
+  flex-basis: 100%; text-align: center;
 }
-/* Spans: wide / narrow rhythm */
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+1) { grid-column: span 7; }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+2) { grid-column: span 5; margin-top: 64px; }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+3) { grid-column: span 4; }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+4) { grid-column: span 4; margin-top: 42px; }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+5) { grid-column: span 4; margin-top: 12px; }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+6) { grid-column: span 5; margin-top: 30px; }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+7) { grid-column: span 7; }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+8) { grid-column: span 6; margin-top: 18px; }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+9) { grid-column: span 6; margin-top: 70px; }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+10) { grid-column: span 8; margin-top: 10px; }
-/* A lone last landscape centres itself, no empty side */
-.gallery-block .mosaic:not(.mosaic-portraits) figure:last-child:nth-child(10n+1) {
-  grid-column: 3 / span 8;
-}
-/* Mixed alignment + bounded size variation */
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+3) img { width: 88%; margin-inline: 0 auto; }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+5) img { width: 90%; margin-inline: auto 0; }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+8) img { width: 94%; margin-inline: auto; }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+10) img { width: 96%; margin-inline: auto; }
-/* Shapes that read clearly */
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+1) img {
-  border-radius: 50% 50% 18px 18px / 34% 34% 18px 18px; }          /* tall arch */
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+2) img {
-  border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%; }              /* blob */
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+3) img {
-  border-radius: 50% / 42%; }                                      /* oval */
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+4) img {
-  border-radius: 170px 18px 170px 18px; }                          /* asymmetric */
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+5) img {
-  border-radius: 18px 170px 18px 170px; }                          /* asymmetric mirrored */
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+6) img {
-  border-radius: 999px; }                                          /* pill */
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+7) img {
-  border-radius: 18px 18px 50% 50% / 18px 18px 34% 34%; }          /* inverted arch */
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+8) img {
-  border-radius: 24px 24px 24px 150px; }                           /* sweeping corner */
-/* Diagonal-leaning frames (corner trim only) */
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+4) img {
-  clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
-  border-radius: 0;
-}
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+8) img {
-  clip-path: polygon(0 0, 95% 0, 100% 100%, 5% 100%);
-  border-radius: 0;
-}
-/* Tilts */
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(6n+2) img { transform: rotate(-2deg); }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(6n+5) img { transform: rotate(1.8deg); }
-
-/* —— Portfolio portraits: grouped first, varied
-   heights on a shared baseline, clear shapes —— */
-.gallery-block .mosaic-portraits {
-  align-items: flex-end;
-  gap: 34px 30px;
-  max-width: 1180px;
-  padding-top: 22px;
-}
-.gallery-block .mosaic-portraits figure img { max-height: 50vh; max-width: min(320px, 82vw); }
-.gallery-block .mosaic-portraits figure:nth-child(5n+1) img {
-  border-radius: 999px 999px 18px 18px; max-height: 54vh; }        /* tall arch */
-.gallery-block .mosaic-portraits figure:nth-child(5n+2) img {
-  border-radius: 999px; max-height: 44vh; transform: rotate(-1.8deg); } /* pill */
-.gallery-block .mosaic-portraits figure:nth-child(5n+3) img {
-  border-radius: 50% / 40%; max-height: 48vh; }                    /* oval */
-.gallery-block .mosaic-portraits figure:nth-child(5n+4) img {
-  border-radius: 150px 16px 150px 16px; max-height: 52vh; transform: rotate(1.6deg); }
-.gallery-block .mosaic-portraits figure:nth-child(5n+5) img {
-  border-radius: 44% 56% 52% 48% / 40% 44% 56% 60%; max-height: 42vh; } /* blob */
-.gallery-block .mosaic-portraits figure:nth-child(3n+2) { margin-bottom: 34px; }
-.gallery-block .mosaic-portraits figure:nth-child(4n+3) { margin-bottom: 16px; }
-.gallery-block .mosaic-portraits figure:only-child img {
-  border-radius: 999px 999px 18px 18px;
-  max-height: 56vh; max-width: min(380px, 86vw);
-  transform: none;
-}
-
-/* —— Homepage: overlapping, uneven, editorial —— */
-.trio {
-  grid-template-columns: 1.12fr .84fr 1fr;
-  gap: 0;
-  max-width: 1080px;
-  align-items: start;
-}
-.trio figure { position: relative; }
-.trio figure:nth-child(1) { margin-top: 56px; z-index: 1; }
-.trio figure:nth-child(2) { margin: 0 -26px; z-index: 3; }
-.trio figure:nth-child(3) { margin-top: 96px; z-index: 2; }
-.trio figure:nth-child(1) img {
-  border-radius: 150px 16px 150px 16px; transform: rotate(-2.2deg); max-height: 48vh; }
-.trio figure:nth-child(2) img {
-  border-radius: 50% 50% 18px 18px / 32% 32% 18px 18px; max-height: 54vh; }
-.trio figure:nth-child(3) img {
-  border-radius: 46% 54% 56% 44% / 48% 42% 58% 52%; transform: rotate(2deg); max-height: 46vh; }
-.collage { max-width: 860px; }
-.collage > img {
-  width: 82%;
-  border-radius: 50% 50% 20px 20px / 30% 30% 20px 20px;
-  max-height: 55vh;
-}
-.collage .over {
-  width: 44%;
-  right: 0;
-  bottom: -52px;
-  border: none;
-  border-radius: 44% 56% 54% 46% / 46% 40% 60% 54%;
-  transform: rotate(-3deg);
-  max-height: 34vh;
-}
-.split img { border-radius: 50% 50% 20px 20px / 28% 28% 20px 20px; transform: rotate(-1.2deg); }
-.pin-col.a { width: 34%; left: 3%; }
-.pin-col.b { width: 28%; right: 4%; }
-.pin-col img { border-radius: 50% 50% 16px 16px / 30% 30% 16px 16px; }
-.pin-col img:nth-of-type(even) { border-radius: 46% 54% 56% 44% / 48% 42% 58% 52%; }
-.pin-col.a img { transform: rotate(-1.8deg); }
-.pin-col.b img { transform: rotate(1.8deg); }
-
-/* —— Inner pages: same collage rhythm —— */
-.bleed-grid, .wall, .wall-big {
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-auto-flow: dense;
-  gap: 40px 26px;
-  max-width: 1240px;
-  padding-top: 22px;
-}
-.bleed-grid figure, .wall figure, .wall-big figure { grid-column: span 4; margin: 0; }
-.bleed-grid figure img, .wall figure img, .wall-big figure img, .wall-big > img {
-  width: 100%; max-height: 52vh;
-}
-.bleed-grid figure:nth-child(6n+1), .wall figure:nth-child(6n+1), .wall-big figure:nth-child(6n+1) { grid-column: span 7; }
-.bleed-grid figure:nth-child(6n+2), .wall figure:nth-child(6n+2), .wall-big figure:nth-child(6n+2) { grid-column: span 5; margin-top: 58px; }
-.bleed-grid figure:nth-child(6n+3), .wall figure:nth-child(6n+3), .wall-big figure:nth-child(6n+3) { grid-column: span 4; margin-top: 14px; }
-.bleed-grid figure:nth-child(6n+4), .wall figure:nth-child(6n+4), .wall-big figure:nth-child(6n+4) { grid-column: span 4; margin-top: 48px; }
-.bleed-grid figure:nth-child(6n+5), .wall figure:nth-child(6n+5), .wall-big figure:nth-child(6n+5) { grid-column: span 4; }
-.bleed-grid figure:nth-child(6n+6), .wall figure:nth-child(6n+6), .wall-big figure:nth-child(6n+6) { grid-column: span 6; margin-top: 26px; }
-.bleed-grid figure.span2 { grid-column: span 8; }
-.bleed-grid figure:nth-child(4n+1) img, .wall figure:nth-child(4n+1) img, .wall-big figure:nth-child(4n+1) img {
-  border-radius: 50% 50% 16px 16px / 32% 32% 16px 16px; }
-.bleed-grid figure:nth-child(4n+2) img, .wall figure:nth-child(4n+2) img, .wall-big figure:nth-child(4n+2) img {
-  border-radius: 150px 16px 150px 16px; transform: rotate(-1.8deg); }
-.bleed-grid figure:nth-child(4n+3) img, .wall figure:nth-child(4n+3) img, .wall-big figure:nth-child(4n+3) img {
-  border-radius: 46% 54% 56% 44% / 50% 42% 58% 50%; }
-.bleed-grid figure:nth-child(4n+4) img, .wall figure:nth-child(4n+4) img, .wall-big figure:nth-child(4n+4) img {
-  border-radius: 50% / 42%; transform: rotate(1.6deg); }
-.page-photo, .bleed-wide { border-radius: 50% 50% 18px 18px / 26% 26% 18px 18px; }
-.wide-photo { border-radius: 160px 18px 160px 18px; transform: rotate(-1deg); }
-.photo-row { grid-template-columns: 1.1fr .85fr 1fr; gap: 0; align-items: start; }
-.photo-row figure:nth-child(2), .photo-row > img:nth-of-type(2) { margin: 44px -18px 0; position: relative; z-index: 2; }
-.photo-row figure:nth-child(1) img, .photo-row > img:nth-of-type(1) {
-  border-radius: 999px 999px 16px 16px; transform: rotate(-1.8deg); }
-.photo-row figure:nth-child(2) img, .photo-row > img:nth-of-type(2) {
-  border-radius: 50% / 40%; }
-.photo-row figure:nth-child(3) img, .photo-row > img:nth-of-type(3) {
-  border-radius: 16px 140px 16px 140px; transform: rotate(1.8deg); }
-.service img { border-radius: 50% 50% 16px 16px / 30% 30% 16px 16px; }
-.offer-row img { border-radius: 50% 50% 18px 18px / 28% 28% 18px 18px; transform: rotate(-1.4deg); }
-.offer-row:nth-of-type(even) img { border-radius: 150px 18px 150px 18px; transform: rotate(1.4deg); }
-
-/* Hover: straighten (no colour change) */
-@media (hover: hover) {
-  .gallery-block .mosaic figure img:hover,
-  .gallery-block .mosaic-portraits figure img:hover,
-  .bleed-grid figure img:hover, .wall figure img:hover,
-  .trio img:hover, .photo-row img:hover {
-    transform: rotate(0deg) scale(1.02);
-    box-shadow: none;
-  }
-}
-
-/* Tablet */
-@media (max-width: 1100px) {
-  .gallery-block .mosaic:not(.mosaic-portraits) { gap: 36px 20px; }
-  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+2) { margin-top: 40px; }
-  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+9) { margin-top: 44px; }
-  .bleed-grid, .wall, .wall-big { gap: 32px 18px; }
-}
-
-/* Mobile: still abstract, never overflowing */
-@media (max-width: 767px) {
-  .gallery-block .mosaic:not(.mosaic-portraits) {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 28px 14px;
-    padding-top: 16px;
-  }
-  .gallery-block .mosaic:not(.mosaic-portraits) figure { grid-column: span 3; margin-top: 0; }
-  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(5n+1) { grid-column: span 4; }
-  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(5n+2) { grid-column: span 2; margin-top: 36px; }
-  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(5n+3) { grid-column: span 3; margin-top: 10px; }
-  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(5n+4) { grid-column: span 3; margin-top: 30px; }
-  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(5n+5) { grid-column: span 6; margin-top: 6px; }
-  .gallery-block .mosaic:not(.mosaic-portraits) figure:last-child:nth-child(10n+1) { grid-column: span 6; }
-  .gallery-block .mosaic:not(.mosaic-portraits) figure img { width: 100%; max-height: 44vh; }
-  .gallery-block .mosaic-portraits { gap: 24px 16px; }
-  .gallery-block .mosaic-portraits figure img { max-height: 40vh; }
-  .gallery-block .mosaic-portraits figure:nth-child(5n+1) img { max-height: 44vh; }
-  .gallery-block .mosaic-portraits figure:nth-child(3n+2) { margin-bottom: 20px; }
-  .trio { grid-template-columns: 1.1fr .9fr 1fr; }
-  .trio figure:nth-child(1) { margin-top: 30px; }
-  .trio figure:nth-child(2) { margin: 0 -12px; }
-  .trio figure:nth-child(3) { margin-top: 52px; }
-  .collage > img { width: 86%; }
-  .collage .over { width: 48%; bottom: -34px; }
-  .bleed-grid, .wall, .wall-big {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 26px 14px;
-  }
-  .bleed-grid figure, .wall figure, .wall-big figure { grid-column: span 3; margin-top: 0; }
-  .bleed-grid figure:nth-child(4n+1), .wall figure:nth-child(4n+1), .wall-big figure:nth-child(4n+1) { grid-column: span 4; }
-  .bleed-grid figure:nth-child(4n+2), .wall figure:nth-child(4n+2), .wall-big figure:nth-child(4n+2) { grid-column: span 2; margin-top: 32px; }
-  .bleed-grid figure:nth-child(4n+3), .wall figure:nth-child(4n+3), .wall-big figure:nth-child(4n+3) { grid-column: span 3; margin-top: 8px; }
-  .bleed-grid figure:nth-child(4n+4), .wall figure:nth-child(4n+4), .wall-big figure:nth-child(4n+4) { grid-column: span 3; margin-top: 26px; }
-  .bleed-grid figure.span2 { grid-column: span 6; }
-  .bleed-grid figure img, .wall figure img, .wall-big figure img { max-height: 42vh; }
-  .pin-col.a { width: 44%; left: 1%; }
-  .pin-col.b { width: 38%; right: 1%; }
-}
-
-/* ————————————————————————————————————————
-   Portfolio pop-out animation (Samar,
-   2026-12-14 23:29 EST): photos distributed
-   like they're popping out — layered overlap,
-   scroll-reveal, parallax drift, hover lift.
-   COLOURS LOCKED: shadow uses only the
-   existing racing-green rgba already in this
-   file; no new colour values anywhere.
-   Dense packing: tight gaps + overlap, no
-   stranded photos, no empty areas.
-   ———————————————————————————————————————— */
-
-/* Tighter, denser packing — overlap does the
-   talking, gaps stay small and even */
-.gallery-block .mosaic:not(.mosaic-portraits) {
-  gap: 30px 16px;
-  padding-top: 34px;
-}
-.gallery-block .mosaic-portraits {
-  gap: 26px 14px;
-  padding-top: 30px;
-}
-/* Halve the old vertical offsets so rows pack */
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+2) { margin-top: 34px; }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+4) { margin-top: 22px; }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+6) { margin-top: 16px; }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(10n+9) { margin-top: 38px; }
-.gallery-block .mosaic-portraits figure:nth-child(3n+2) { margin-bottom: 18px; }
-.gallery-block .mosaic-portraits figure:nth-child(4n+3) { margin-bottom: 8px; }
-
-/* Layering: every frame sits in a depth layer,
-   neighbours overlap instead of leaving gaps */
-.gallery-block .mosaic figure { position: relative; }
-.gallery-block .mosaic figure:nth-child(5n+1) { z-index: 3; }
-.gallery-block .mosaic figure:nth-child(5n+2) { z-index: 5; }
-.gallery-block .mosaic figure:nth-child(5n+3) { z-index: 2; }
-.gallery-block .mosaic figure:nth-child(5n+4) { z-index: 4; }
-.gallery-block .mosaic figure:nth-child(5n+5) { z-index: 1; }
-
-/* Pop-out scale: some frames break their cell
-   edges and overlap the photos beside them */
 .gallery-block .mosaic figure img {
-  box-shadow: 0 18px 38px -18px rgba(10, 58, 38, .25);
-  transition: transform .55s cubic-bezier(.19,1,.22,1), box-shadow .55s cubic-bezier(.19,1,.22,1);
-  will-change: transform;
+  width: 100%; height: auto; max-height: 55vh;
+  object-fit: contain; display: block; border-radius: 6px;
+  clip-path: none;
 }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(7n+2) img { transform: scale(1.045) rotate(-1.4deg); }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(7n+5) img { transform: scale(1.06) rotate(1.2deg); }
-.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(7n+7) img { transform: scale(1.03) translateY(-8px); }
-.gallery-block .mosaic-portraits figure:nth-child(4n+2) img { transform: scale(1.05) rotate(-1.6deg); }
-.gallery-block .mosaic-portraits figure:nth-child(4n+4) img { transform: scale(1.04) rotate(1.4deg); }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:first-child img {
+  width: auto; max-width: 100%; margin-inline: auto;
+}
 
-/* Scroll-reveal: rise, scale and un-rotate
-   into place, staggered by JS delay */
+/* Gentle motion only: fade/rise reveal, slow hover zoom + lift */
 .gallery-block .mosaic figure.reveal {
-  opacity: 0;
-  transform: translateY(72px) scale(.9) rotate(-2.4deg);
-  transition: opacity .9s cubic-bezier(.19,1,.22,1), transform .9s cubic-bezier(.19,1,.22,1);
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .9s cubic-bezier(.19,1,.22,1),
+              transform .9s cubic-bezier(.19,1,.22,1),
+              box-shadow .6s ease;
 }
-.gallery-block .mosaic figure:nth-child(even).reveal {
-  transform: translateY(72px) scale(.9) rotate(2.4deg);
-}
-.gallery-block .mosaic figure.reveal.in {
-  opacity: 1;
-  transform: translateY(var(--py, 0px)) scale(1) rotate(0deg);
-  /* parallax updates glide instead of jumping */
-  transition: opacity .9s cubic-bezier(.19,1,.22,1), transform .35s cubic-bezier(.19,1,.22,1);
-}
-
-/* Slow float on select frames — alive, not busy */
-@keyframes pop-float {
-  0%, 100% { transform: translateY(0) rotate(-1.2deg) scale(1.03); }
-  50% { transform: translateY(-10px) rotate(1.2deg) scale(1.05); }
-}
-.gallery-block .mosaic figure:nth-child(11n+4) img {
-  animation: pop-float 7s ease-in-out infinite;
-}
-.gallery-block .mosaic figure:nth-child(13n+8) img {
-  animation: pop-float 9s ease-in-out -3s infinite reverse;
-}
-
-/* Hover pop: lift above neighbours, straighten,
-   grow, deeper shadow */
+.gallery-block .mosaic figure.reveal.in { opacity: 1; transform: none; }
+.gallery-block .mosaic figure img { transition: transform 1.2s cubic-bezier(.19,1,.22,1); }
 @media (hover: hover) and (pointer: fine) {
-  .gallery-block .mosaic figure:hover { z-index: 40; }
-  .gallery-block .mosaic figure:hover img {
-    transform: scale(1.09) rotate(0deg) translateY(-6px);
-    box-shadow: 0 34px 60px -22px rgba(10, 58, 38, .25);
-    animation: none;
+  .gallery-block .mosaic figure.reveal.in:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(10, 58, 38, .20);
   }
+  .gallery-block .mosaic figure:hover img { transform: scale(1.04); }
 }
 
-/* Tablet / mobile: same pop, gentler travel */
 @media (max-width: 1100px) {
-  .gallery-block .mosaic:not(.mosaic-portraits) { gap: 26px 14px; }
-  .gallery-block .mosaic figure.reveal { transform: translateY(48px) scale(.93) rotate(-1.6deg); }
-  .gallery-block .mosaic figure:nth-child(even).reveal { transform: translateY(48px) scale(.93) rotate(1.6deg); }
-  .gallery-block .mosaic figure.reveal.in { transform: translateY(var(--py, 0px)) scale(1) rotate(0deg); }
+  .gallery-block .mosaic-portraits figure img { height: 42vh; }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure { flex-basis: calc(50% - 11px); }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+2),
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+8) { flex-basis: calc(58% - 11px); }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+3),
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+7) { flex-basis: calc(42% - 11px); }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:first-child { flex-basis: 100%; }
 }
 @media (max-width: 767px) {
-  .gallery-block .mosaic:not(.mosaic-portraits) { gap: 22px 10px; padding-top: 22px; }
-  .gallery-block .mosaic-portraits { gap: 20px 10px; padding-top: 20px; }
-  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(5n+2) { margin-top: 18px; }
-  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(5n+4) { margin-top: 14px; }
+  .gallery-block { padding-top: 48px; }
+  .gallery-block > .wrap { top: 78px; margin-bottom: 26px; }
+  .gallery-block .mosaic-portraits { gap: 14px; margin-bottom: 30px; }
+  .gallery-block .mosaic-portraits figure img { height: 36vh; max-width: 44vw; }
+  .gallery-block .mosaic-portraits figure:only-child img { height: 48vh; max-width: 80vw; }
+  .gallery-block .mosaic:not(.mosaic-portraits) { gap: 18px 14px; }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure { flex-basis: calc(50% - 7px); }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+2),
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+8) { flex-basis: 100%; }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+3),
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(9n+7) { flex-basis: calc(50% - 7px); }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:first-child { flex-basis: 100%; }
+  .gallery-block .mosaic figure img { max-height: 48vh; }
 }
-
-/* Reduced motion: everything still, fully visible */
 @media (prefers-reduced-motion: reduce) {
-  .gallery-block .mosaic figure.reveal,
-  .gallery-block .mosaic figure.reveal.in {
-    opacity: 1; transform: none; transition: none;
-  }
-  .gallery-block .mosaic figure img { animation: none; transition: none; }
+  .gallery-block .mosaic figure.reveal { opacity: 1; transform: none; transition: none; }
+  .gallery-block .mosaic figure img { transition: none; }
+  .gallery-block .mosaic figure:hover img { transform: none; }
 }

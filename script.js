@@ -260,71 +260,30 @@ if (navigator.connection && navigator.connection.saveData) {
   if (hv) hv.remove();
 }
 
-// Portfolio pop-out: parallax drift at different speeds per frame,
-// staggered reveal, and reveal replay when filters change.
-// Transform/opacity only; only near-viewport frames are touched.
+// Portfolio: gentle staggered reveal, replayed when filters change.
+// No parallax, no float, no rotation (Samar, 2026-12-14).
 (function () {
-  const figures = Array.from(document.querySelectorAll(".gallery-block .mosaic figure"));
-  if (!figures.length) return;
-
-  // Stagger by position inside each mosaic (portraits and landscapes alike)
-  document.querySelectorAll(".gallery-block .mosaic").forEach((group) => {
-    Array.from(group.children).forEach((child, i) => {
-      child.style.transitionDelay = (Math.min(i % 6, 5) * 70) + "ms";
-    });
-  });
-
-  // Clear stagger delays once revealed so parallax/hover stay responsive
-  const clearDelays = (root) => setTimeout(() => {
-    root.querySelectorAll(".mosaic figure").forEach((f) => { f.style.transitionDelay = ""; });
-  }, 2200);
-  clearDelays(document);
-
-  // Replay the reveal for a gallery that just became visible via filter
-  window.__replayReveal = (gallery) => {
-    gallery.querySelectorAll(".mosaic figure").forEach((fig) => {
-      fig.classList.remove("in");
-      fig.style.setProperty("--py", "0px");
-    });
-    void gallery.offsetWidth; // restart transitions cleanly
-    gallery.querySelectorAll(".mosaic").forEach((group) => {
+  const groups = document.querySelectorAll(".gallery-block .mosaic");
+  if (!groups.length) return;
+  const stagger = (root) => {
+    root.querySelectorAll(".mosaic").forEach((group) => {
       Array.from(group.children).forEach((child, i) => {
-        child.style.transitionDelay = (Math.min(i % 6, 5) * 70) + "ms";
+        child.style.transitionDelay = (Math.min(i % 6, 5) * 60) + "ms";
       });
     });
+  };
+  const clearDelays = (root) => setTimeout(() => {
+    root.querySelectorAll(".mosaic figure").forEach((f) => { f.style.transitionDelay = ""; });
+  }, 1800);
+  stagger(document);
+  clearDelays(document);
+  window.__replayReveal = (gallery) => {
+    gallery.querySelectorAll(".mosaic figure").forEach((fig) => fig.classList.remove("in"));
+    void gallery.offsetWidth;
+    stagger(gallery);
     gallery.querySelectorAll(".mosaic figure").forEach((fig) => {
       if (io) io.observe(fig); else fig.classList.add("in");
     });
     clearDelays(gallery);
   };
-
-  if (reduceMotion || !("IntersectionObserver" in window)) return;
-
-  // Track only frames near the viewport for parallax
-  const near = new Set();
-  const nearIO = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) near.add(e.target); else near.delete(e.target); });
-  }, { rootMargin: "25% 0px 25% 0px" });
-  figures.forEach((fig, i) => {
-    fig.dataset.speed = String(((i % 5) - 2) * 0.022); // -0.044 .. +0.044
-    nearIO.observe(fig);
-  });
-
-  let ticking = false;
-  const drift = () => {
-    ticking = false;
-    const vh = window.innerHeight;
-    near.forEach((fig) => {
-      if (!fig.classList.contains("in") || fig.offsetParent === null) return;
-      const r = fig.getBoundingClientRect();
-      const offset = (r.top + r.height / 2 - vh / 2) * parseFloat(fig.dataset.speed);
-      const capped = Math.max(-30, Math.min(30, offset));
-      fig.style.setProperty("--py", capped.toFixed(1) + "px");
-    });
-  };
-  window.addEventListener("scroll", () => {
-    if (!ticking) { ticking = true; requestAnimationFrame(drift); }
-  }, { passive: true });
-  window.addEventListener("resize", drift);
-  drift();
 })();
