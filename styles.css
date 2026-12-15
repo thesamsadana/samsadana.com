@@ -1632,3 +1632,55 @@ h1 em, h2 em, h3 em, .manifesto-line em, .t-name em { color: var(--racing); }
   .gallery-block .mosaic figure img { transition: none; }
   .gallery-block .mosaic figure:hover img { transform: none; }
 }
+
+/* Homepage motion + splash restore (2026-12-14): no shapes, colours unchanged */
+/* Opening splash back to deep racing green, light name (previous state) */
+.splash { background: var(--racing-dark); }
+.splash-name { color: #f8f2e4; }
+.splash-sub { color: var(--accent-light); }
+/* Hero copy rises in once the splash lifts (JS times hero-in to the splash) */
+.hero .eyebrow, .hero h1, .hero p, .hero .actions {
+  transform: translateY(38px);
+  transition: opacity 1.25s cubic-bezier(.19,1,.22,1), transform 1.25s cubic-bezier(.19,1,.22,1);
+}
+.hero h1 { transition-delay: .18s; }
+.hero p { transition-delay: .42s; }
+.hero .actions { transition-delay: .66s; }
+/* Section headers slide in from the left, eyebrows first */
+section .wrap > .eyebrow.reveal, section .wrap > h2.reveal { transform: translateX(-34px); }
+section .wrap > .eyebrow.reveal.in, section .wrap > h2.reveal.in { transform: none; }
+section .wrap.center > .eyebrow.reveal, section .wrap.center > h2.reveal { transform: translateY(26px); }
+section .wrap.center > .eyebrow.reveal.in, section .wrap.center > h2.reveal.in { transform: none; }
+/* Trio + pillars stagger (JS adds reveal with delays) */
+.trio figure.reveal, .pillars .pillar.reveal { transform: translateY(34px); }
+.trio figure.reveal.in, .pillars .pillar.reveal.in { transform: none; }
+.trio figure { overflow: hidden; border-radius: 6px; }
+.trio img, .collage > img, .collage .over, .pin-col img {
+  transition: transform 1.2s cubic-bezier(.19,1,.22,1), box-shadow .6s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .trio figure:hover img { transform: scale(1.05); }
+  .collage > img:hover, .collage .over:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 18px 40px rgba(10, 58, 38, .20);
+  }
+  .pin-col img:hover { transform: scale(1.03); box-shadow: 0 18px 40px rgba(10, 58, 38, .20); }
+  .pillars .pillar { transition: transform .6s cubic-bezier(.19,1,.22,1); }
+  .pillars .pillar:hover { transform: translateY(-4px); }
+}
+/* Quote settles in slowly */
+.quote-band .quote.reveal { transform: translateY(30px); transition-duration: 1.4s; }
+.quote-band .quote.reveal.in { transform: none; }
+/* Marquee a touch livelier, pauses on hover */
+.marquee-track { animation-duration: 34s; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .hero .eyebrow, .hero h1, .hero p, .hero .actions,
+  section .wrap > .eyebrow.reveal, section .wrap > h2.reveal,
+  .trio figure.reveal, .pillars .pillar.reveal, .quote-band .quote.reveal {
+    opacity: 1; transform: none; transition: none;
+  }
+  .trio img, .collage > img, .collage .over, .pin-col img { transition: none; }
+  .trio figure:hover img, .collage > img:hover, .collage .over:hover, .pin-col img:hover { transform: none; }
+  .marquee-track { animation: none; }
+}

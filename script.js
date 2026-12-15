@@ -19,7 +19,7 @@ function watchReveal(el, delay) {
 document.querySelectorAll("section .wrap, .gallery-block, .post, .cta-band .wrap, .offer-row, .site-footer .wrap").forEach((el) => watchReveal(el));
 
 // Staggered children: photo grids, cards, stats, badges, lists
-document.querySelectorAll(".strip, .mosaic, .cards, .stats, .months, .badges, .reasons, .checks, .wall, .bleed-grid").forEach((group) => {
+document.querySelectorAll(".strip, .mosaic, .cards, .stats, .months, .badges, .reasons, .checks, .wall, .bleed-grid, .trio, .pillars").forEach((group) => {
   const fadeOnly = group.classList.contains("mosaic");
   Array.from(group.children).forEach((child, i) => {
     if (fadeOnly) child.classList.add("fade-only");
@@ -27,6 +27,8 @@ document.querySelectorAll(".strip, .mosaic, .cards, .stats, .months, .badges, .r
     watchReveal(child, Math.min(i, 5) * 45);
   });
 });
+
+document.querySelectorAll("section .wrap > .eyebrow, section .wrap > h2, .quote-band .quote, .collage > img, .collage .over").forEach((el, i) => watchReveal(el, (i % 3) * 90));
 
 // Hero entrance
 // Splash: the whole opening — hold plus fade — takes two seconds
@@ -39,9 +41,10 @@ if (splashEl) {
 }
 
 const heroIn = () => document.body.classList.add("hero-in");
-if (document.readyState !== "loading") heroIn();
+if (splashEl && !reduceMotion) setTimeout(heroIn, 1450);
+else if (document.readyState !== "loading") heroIn();
 else document.addEventListener("DOMContentLoaded", heroIn);
-setTimeout(heroIn, 1200);
+setTimeout(heroIn, 2600);
 
 // Header state + gold scroll progress
 const header = document.querySelector(".site-header");
