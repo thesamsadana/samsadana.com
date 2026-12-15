@@ -688,34 +688,34 @@ h1 em, h2 em, h3 em, .manifesto-line em, .t-name em { color: var(--racing); }
 .splash-name { color: #f8f2e4; }
 
 /* ————————————————————————————————————————
-   SAM SADANA — beige background (Samar, 2026-12-14)
-   "white in the background should be beige color"
-   Warm beige paper replaces the ivory/near-white grounds;
-   French racing green and marigold gold unchanged. Panels
-   sit a shade lighter than the page, tint bands a shade
-   deeper, so sections still separate. Cream text on the
-   deep green bands stays as it was.
+   SAM SADANA — cream-white background (Samar, 2026-12-14)
+   "actually make white cream"
+   Soft warm cream replaces the beige grounds; French
+   racing green and marigold gold unchanged. Panels sit
+   a touch lighter than the page, tint bands a soft
+   cream slightly deeper, so sections still separate.
+   Cream text on the deep green bands stays as it was.
    ———————————————————————————————————————— */
 :root {
-  --bg: #e7d3ab;
-  --paper: #e7d3ab;
-  --cream: #dbc294;
-  --ivory: #dbc294;
-  --panel: #efdfc0;
-  --card: #efdfc0;
-  --line: #c3a97a;
-  --blush: #d8bd8d;
-  --muted: #5c6650;
-  --gold: #96701f;
+  --bg: #faf4e6;
+  --paper: #faf4e6;
+  --cream: #f3e8d2;
+  --ivory: #f3e8d2;
+  --panel: #fdf8ec;
+  --card: #fdf8ec;
+  --line: #ddd0b2;
+  --blush: #e8d9ba;
+  --muted: #6d7a68;
+  --gold: #b58a2e;
 }
 html { background: var(--bg); }
 body { background: var(--bg); }
-.tint { background: linear-gradient(180deg, #e0c99e, #d5ba87); }
-.site-header { background: rgba(231, 211, 171, .94); }
+.tint { background: linear-gradient(180deg, #f6ecd8, #efe0c4); }
+.site-header { background: rgba(250, 244, 230, .94); }
 .card, .tier, .price-box, .month, .offer-row { background: var(--panel); }
 .wall figure, .wall-big figure { background: var(--cream); }
 .form select option { background: var(--panel); color: var(--ink); }
-#to-top { background: rgba(239, 223, 192, .92); }
+#to-top { background: rgba(253, 248, 236, .92); }
 #to-top:hover { background: var(--racing); color: #f8f2e4; }
 @media (max-width: 900px) {
   .nav { background: var(--panel); }
