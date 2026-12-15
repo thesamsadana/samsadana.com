@@ -2001,3 +2001,17 @@ section .wrap.center > .eyebrow.reveal.in, section .wrap.center > h2.reveal.in {
   .gallery-block { padding-top: 18px; }
   .gallery-block > .wrap { margin-bottom: 20px; }
 }
+
+/* Header: no top bar, nav evenly distributed (2026-12-15).
+   Removes the 3px racing-green inset strip across the very
+   top; left/right nav groups spread evenly across their
+   halves so gaps are uniform, wordmark stays dead centre
+   (1fr auto 1fr). Colours locked: no new colour values. */
+.site-header { box-shadow: none; }
+.site-header.scrolled { box-shadow: 0 12px 34px rgba(35, 41, 31, .10); }
+.header-grid .nav-left { justify-content: space-evenly; }
+.header-grid .header-right { justify-content: space-evenly; }
+.header-grid .nav, .header-grid .header-right { gap: 18px; }
+@media (max-width: 1180px) {
+  .header-grid .nav, .header-grid .header-right { gap: 12px; }
+}
