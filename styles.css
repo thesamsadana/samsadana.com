@@ -1511,3 +1511,149 @@ h1 em, h2 em, h3 em, .manifesto-line em, .t-name em { color: var(--racing); }
     max-height: 50vh; max-width: 78vw;
   }
 }
+
+/* ————————————————————————————————————————
+   Abstract frames (Samar, 2026-12-14 23:22 EST)
+   "the frame can be any shape... make sure the
+   subject is always in there completely... make
+   it abstract, creative, not boring"
+   Shape system: arches, pills, asymmetric
+   corners, gentle blobs/ovals, slight tilts,
+   staggered rhythm. Subject safety: shapes only
+   trim corners/edges of the full-frame photo —
+   radii are elliptical and capped so the central
+   subject area is never touched; no object-fit
+   cover, no aggressive clip-paths. Lightbox
+   still shows the full uncropped photo.
+   ———————————————————————————————————————— */
+
+/* Shared frame treatment */
+.gallery-block .mosaic figure,
+.gallery-block .mosaic-portraits figure,
+.bleed-grid figure, .wall figure, .wall-big figure,
+.trio figure, .photo-row figure { overflow: visible; }
+.gallery-block .mosaic figure img,
+.gallery-block .mosaic-portraits figure img,
+.bleed-grid figure img, .wall figure img, .wall-big figure img,
+.trio img, .photo-row img, .service img, .offer-row img,
+.collage > img, .collage .over, .split img,
+.page-photo, .wide-photo, .bleed-wide, .pin-col img {
+  box-shadow: 0 18px 38px rgba(10, 58, 38, .14),
+              0 0 0 1px rgba(163, 126, 44, .28);
+  transition: transform .45s ease, box-shadow .45s ease;
+}
+
+/* — Portfolio landscapes: 8-step shape cycle — */
+.gallery-block .mosaic:not(.mosaic-portraits) { gap: 34px 26px; padding-top: 12px; }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+1) img {
+  border-radius: 46% 46% 16px 16px / 30% 30% 16px 16px; }            /* arch */
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+2) img {
+  border-radius: 90px 14px 90px 14px; }                               /* asymmetric */
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+3) img {
+  border-radius: 14px 90px 14px 90px; }                               /* asymmetric, mirrored */
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+4) img {
+  border-radius: 38% 62% 55% 45% / 42% 38% 62% 58%; }                 /* gentle blob */
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+5) img {
+  border-radius: 16px 16px 46% 46% / 16px 16px 30% 30%; }            /* inverted arch */
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+6) img {
+  border-radius: 60px; }                                              /* soft pill-ish */
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+7) img {
+  border-radius: 50% 50% 50% 50% / 38% 38% 38% 38%; }                 /* oval */
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(8n+8) img {
+  border-radius: 22px 110px 22px 22px; }                              /* one sweeping corner */
+/* Staggered rhythm + size variation (bounded) */
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(4n+2) { transform: translateY(14px); }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(4n+4) { transform: translateY(-8px); }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(6n+3) img { width: 92%; }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(6n+5) img { width: 96%; }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(7n+4) img { transform: rotate(-1.4deg); }
+.gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(7n+6) img { transform: rotate(1.2deg); }
+
+/* — Portfolio portraits: pill / arch / blob cycle — */
+.gallery-block .mosaic-portraits { gap: 26px; padding-top: 8px; }
+.gallery-block .mosaic-portraits figure:nth-child(5n+1) img {
+  border-radius: 999px 999px 20px 20px; }                             /* tall arch */
+.gallery-block .mosaic-portraits figure:nth-child(5n+2) img {
+  border-radius: 999px; }                                             /* pill */
+.gallery-block .mosaic-portraits figure:nth-child(5n+3) img {
+  border-radius: 110px 18px 110px 18px; }                             /* asymmetric */
+.gallery-block .mosaic-portraits figure:nth-child(5n+4) img {
+  border-radius: 46% 54% 52% 48% / 38% 42% 58% 62%; }                 /* gentle blob */
+.gallery-block .mosaic-portraits figure:nth-child(5n+5) img {
+  border-radius: 18px 110px 18px 110px; }                             /* asymmetric, mirrored */
+.gallery-block .mosaic-portraits figure:nth-child(3n+2) { transform: translateY(12px); }
+.gallery-block .mosaic-portraits figure:nth-child(4n+3) img { transform: rotate(1.3deg); }
+.gallery-block .mosaic-portraits figure:nth-child(4n+1) img { transform: rotate(-1.1deg); }
+
+/* Hover: straighten + lift (desktop pointers only) */
+@media (hover: hover) {
+  .gallery-block .mosaic figure img:hover,
+  .gallery-block .mosaic-portraits figure img:hover,
+  .bleed-grid figure img:hover, .wall figure img:hover,
+  .trio img:hover, .photo-row img:hover {
+    transform: rotate(0deg) scale(1.02);
+    box-shadow: 0 26px 52px rgba(10, 58, 38, .20),
+                0 0 0 1px rgba(163, 126, 44, .45);
+  }
+}
+
+/* — Homepage + inner pages — */
+/* Trio: arch centre, asymmetric sides, centre lifted */
+.trio figure:nth-child(1) img { border-radius: 90px 16px 90px 16px; transform: rotate(-1.2deg); }
+.trio figure:nth-child(2) img { border-radius: 46% 46% 16px 16px / 30% 30% 16px 16px; }
+.trio figure:nth-child(2) { transform: translateY(-14px); }
+.trio figure:nth-child(3) img { border-radius: 16px 90px 16px 90px; transform: rotate(1.2deg); }
+/* Collage: arch main, blob overlap tilted */
+.collage > img { border-radius: 44% 44% 20px 20px / 26% 26% 20px 20px; }
+.collage .over {
+  border-radius: 42% 58% 55% 45% / 45% 40% 60% 55%;
+  transform: rotate(-2deg);
+  box-shadow: 0 22px 44px rgba(10, 58, 38, .22),
+              0 0 0 3px var(--bg, #f7f1e3);
+}
+/* Split + single photos */
+.split img { border-radius: 120px 20px 120px 20px; }
+.page-photo, .bleed-wide { border-radius: 40% 40% 18px 18px / 22% 22% 18px 18px; }
+.wide-photo { border-radius: 18px 120px 18px 120px; }
+/* Bleed grids / wall (about, journal): same cycle, gentler */
+.bleed-grid, .wall, .wall-big { gap: 32px 24px; padding-top: 10px; }
+.bleed-grid figure:nth-child(4n+1) img, .wall figure:nth-child(4n+1) img {
+  border-radius: 44% 44% 16px 16px / 28% 28% 16px 16px; }
+.bleed-grid figure:nth-child(4n+2) img, .wall figure:nth-child(4n+2) img {
+  border-radius: 84px 14px 84px 14px; }
+.bleed-grid figure:nth-child(4n+3) img, .wall figure:nth-child(4n+3) img {
+  border-radius: 14px 84px 14px 84px; }
+.bleed-grid figure:nth-child(4n+4) img, .wall figure:nth-child(4n+4) img {
+  border-radius: 36% 64% 54% 46% / 40% 36% 64% 60%; }
+.bleed-grid figure:nth-child(3n+2), .wall figure:nth-child(3n+2) { transform: translateY(12px); }
+.wall-big figure img, .wall-big > img {
+  border-radius: 42% 42% 18px 18px / 24% 24% 18px 18px; }
+/* Photo row / service / offer */
+.photo-row figure:nth-child(3n+1) img, .photo-row > img:nth-of-type(3n+1) {
+  border-radius: 999px 999px 16px 16px; }
+.photo-row figure:nth-child(3n+2) img, .photo-row > img:nth-of-type(3n+2) {
+  border-radius: 70px 14px 70px 14px; }
+.photo-row figure:nth-child(3n+3) img, .photo-row > img:nth-of-type(3n+3) {
+  border-radius: 14px 70px 14px 70px; }
+.service img { border-radius: 44% 44% 16px 16px / 26% 26% 16px 16px; }
+.offer-row img { border-radius: 110px 20px 110px 20px; }
+.offer-row:nth-of-type(even) img { border-radius: 20px 110px 20px 110px; }
+/* Pinned scrolling columns: alternating arch / asymmetric, slight tilt */
+.pin-col img { border-radius: 42% 42% 16px 16px / 24% 24% 16px 16px; }
+.pin-col img:nth-of-type(even) { border-radius: 80px 16px 80px 16px; }
+.pin-col.a img { transform: rotate(-1deg); }
+.pin-col.b img { transform: rotate(1deg); }
+
+@media (max-width: 767px) {
+  .gallery-block .mosaic:not(.mosaic-portraits) { gap: 24px 16px; }
+  .gallery-block .mosaic:not(.mosaic-portraits) figure:nth-child(4n+2) { transform: translateY(8px); }
+  .gallery-block .mosaic-portraits figure:nth-child(3n+2) { transform: translateY(7px); }
+  .trio figure:nth-child(2) { transform: translateY(-8px); }
+  .bleed-grid figure:nth-child(3n+2), .wall figure:nth-child(3n+2) { transform: translateY(7px); }
+  .collage .over { transform: rotate(-1.4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-block .mosaic figure img,
+  .gallery-block .mosaic-portraits figure img,
+  .bleed-grid figure img, .wall figure img, .trio img { transition: none; }
+}
