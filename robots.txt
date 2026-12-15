@@ -1,4 +1,4 @@
-# Sunny Dhiman Editions — all search and AI crawlers welcome
+# Sam Sadana — all search and AI crawlers welcome
 User-agent: *
 Allow: /
 
@@ -44,4 +44,4 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-Sitemap: https://www.sunnydhimaneditions.com/sitemap.xml
+Sitemap: https://samsadana.com/sitemap.xml
