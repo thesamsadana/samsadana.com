@@ -1,5 +1,5 @@
 /* ————————————————————————————————————————
-   SUNNY DHIMAN EDITIONS — light editorial
+   SAM SADANA — light editorial
    Moher's white & grain · Luxury Moment's display type & structure
    ———————————————————————————————————————— */
 :root {
@@ -465,3 +465,29 @@ html, body { overflow-x: clip; }
 .tier .actions { margin-top: 24px; }
 .fineprint { text-align: center; color: var(--muted); font-size: .92rem; margin-top: 34px; }
 @media (max-width: 760px) { .tiers { grid-template-columns: 1fr; } }
+
+
+/* Sam Sadana additions: YouTube hero, portfolio filters, denser mosaic */
+.hero-video { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hero-video iframe {
+  position: absolute; top: 50%; left: 50%; border: 0; pointer-events: none;
+  width: 100vw; height: 56.25vw; min-height: 100%; min-width: 177.78vh;
+  transform: translate(-50%, -50%);
+}
+@media (max-width: 767px) { .hero-video { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
+.portfolio-filters { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 10px 0 30px; }
+.filter-btn {
+  padding: 12px 26px; background: transparent; color: var(--ink); border: 1px solid var(--line, #d8cfc0);
+  font-size: .7rem; letter-spacing: .28em; text-transform: uppercase; font-family: var(--sans); cursor: pointer;
+  transition: background .35s, color .35s, border-color .35s;
+}
+.filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+.filter-btn.active { background: var(--ink); color: #fffdf8; border-color: var(--ink); }
+.gallery-block[hidden] { display: none; }
+.gallery-block .mosaic { grid-template-columns: repeat(3, 1fr); }
+.gallery-block .mosaic figure { height: 40vh; }
+@media (max-width: 800px) {
+  .gallery-block .mosaic { grid-template-columns: repeat(2, 1fr); }
+  .gallery-block .mosaic figure { height: 30vh; }
+}
