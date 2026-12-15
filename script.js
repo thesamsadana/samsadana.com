@@ -49,9 +49,9 @@ const progress = document.createElement("div");
 progress.id = "scroll-progress";
 document.body.appendChild(progress);
 
-// Parallax on hero and CTA images (desktop pointers only, respects reduced motion)
+// Parallax on the hero film only — photographs are never scaled or cropped (Samar, 2026-12-14)
 const pEls = (reduceMotion || !window.matchMedia("(pointer: fine)").matches) ? [] :
-  Array.from(document.querySelectorAll(".hero video, .cta-band img"));
+  Array.from(document.querySelectorAll(".hero video"));
 let ticking = false;
 function onScroll() {
   const y = window.scrollY;
@@ -237,26 +237,7 @@ if (pinSecs.length) {
   pinUpdateAll();
 }
 
-// Selected-work parallax drift (homepage)
-const wallFigs = document.querySelectorAll(".wall-big figure, .bleed-grid figure");
-if (wallFigs.length) {
-  let wTick = false;
-  const wallUpdate = () => {
-    wTick = false;
-    const vh = window.innerHeight;
-    wallFigs.forEach((f) => {
-      const r = f.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > vh + 100) return;
-      const p = (r.top + r.height / 2 - vh / 2) / vh;
-      const img = f.querySelector("img");
-      if (img) img.style.transform = "translateY(" + (p * -30) + "px) scale(1.16)";
-    });
-  };
-  window.addEventListener("scroll", () => { if (!wTick) { wTick = true; requestAnimationFrame(wallUpdate); } }, { passive: true });
-  window.addEventListener("resize", wallUpdate);
-  wallUpdate();
-}
-
+// Selected-work photos sit full-frame at natural aspect — no parallax scaling, nothing cropped.
 
 // Portfolio category filters
 const filterBtns = document.querySelectorAll(".filter-btn");
