@@ -491,3 +491,110 @@ html, body { overflow-x: clip; }
   .gallery-block .mosaic { grid-template-columns: repeat(2, 1fr); }
   .gallery-block .mosaic figure { height: 30vh; }
 }
+
+/* Editorial portfolio — Sam Sadana */
+.page-hero h1 { font-size: clamp(3rem, 7vw, 5.5rem); letter-spacing: .01em; }
+.gallery-block { padding: 90px 0 0; }
+.gallery-block h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); margin-bottom: 10px; }
+.gallery-story { font-size: 1.15rem; max-width: 520px; margin-bottom: 44px; }
+.gallery-block .mosaic { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.gallery-block .mosaic figure { height: 62vh; }
+.gallery-block .mosaic figure:nth-child(5n+1) { grid-column: span 2; height: 78vh; }
+@media (max-width: 800px) {
+  .gallery-block { padding: 56px 0 0; }
+  .gallery-block .mosaic { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .gallery-block .mosaic figure { height: 34vh; }
+  .gallery-block .mosaic figure:nth-child(5n+1) { height: 46vh; }
+}
+
+/* ————————————————————————————————————————
+   SAM SADANA — editorial redesign, colours sampled from the photographs
+   Warm ivory paper · marigold gold · rose-red · deep espresso-maroon
+   (jaggo reds & golds, wedding warmth, pastel birthdays, clean proposal light)
+   ———————————————————————————————————————— */
+:root {
+  --bg: #fbf3e7;
+  --paper: #fbf3e7;
+  --cream: #f4e3d0;
+  --ivory: #f4e3d0;
+  --panel: #fffaf1;
+  --card: #fffaf1;
+  --ink: #2a1710;
+  --muted: #8a6f5c;
+  --line: #e3cdb4;
+  --accent: #a62b21;
+  --accent-light: #e0a458;
+  --gold: #c47b25;
+  --blush: #efcdb4;
+  --deep: #2e130e;
+  --max: 1320px;
+}
+body { background: var(--bg); }
+::selection { background: var(--accent); color: #fff6ea; }
+section { padding: 96px 0; }
+.tint { background: linear-gradient(180deg, #f6e7d3, #f1dbc2); }
+h1, h2, h3 { letter-spacing: .005em; }
+h1 em, h2 em, h3 em, .manifesto-line em, .t-name em { color: var(--accent); }
+.eyebrow { color: var(--gold); }
+.eyebrow::after { background: var(--accent); width: 58px; }
+.text-link, .service a, .offer-row .offer-text a { color: var(--accent); border-bottom-color: var(--blush); }
+.site-header { background: rgba(251, 243, 231, .9); }
+.site-header.scrolled { border-bottom-color: var(--line); box-shadow: 0 12px 34px rgba(74, 32, 18, .08); }
+.brand-sub { color: var(--accent); }
+.nav a:hover, .nav a.active { color: var(--accent); }
+.nav .btn:hover { background: var(--accent); border-color: var(--accent); }
+.btn { background: var(--accent); border-color: var(--accent); color: #fff6ea; }
+.btn:hover { background: var(--deep); border-color: var(--deep); box-shadow: 0 14px 30px rgba(122, 36, 22, .25); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: #fff6ea; }
+.btn.light { background: var(--gold); border-color: var(--gold); color: #fff8ec; }
+.btn.light:hover { background: transparent; color: var(--accent-light); border-color: var(--accent-light); }
+.hero { background: var(--deep); }
+.hero::after { background: linear-gradient(180deg, rgba(46,19,14,.38), rgba(46,19,14,.06) 42%, rgba(46,19,14,.62)); }
+.hero h1 { color: #fdf3e2; }
+.hero h1 em, .hero .eyebrow { color: var(--accent-light); }
+.hero p { color: rgba(253, 240, 222, .94); }
+.marquee { background: #f6e0cb; border-color: var(--line); }
+.marquee-track span { color: #6d2418; }
+.marquee-track i { color: var(--accent); }
+.stat b { color: var(--accent); }
+.stat::before { background: var(--gold); }
+.wall figure { background: var(--cream); }
+.tabs a:hover { border-bottom-color: var(--accent); }
+.gallery-story { color: #7d5a44; }
+.price-box { border-color: rgba(166, 43, 33, .4); background: var(--panel); }
+.checks li::before, summary::after, .reasons li::before { color: var(--accent); }
+.month { background: var(--panel); border-color: var(--line); }
+.dates a:hover { background: var(--accent); border-color: var(--accent); }
+.card { background: var(--panel); border-color: var(--line); border-top: 2px solid var(--accent); }
+.cta-band { color: #fdf0de; }
+.cta-band::after { background: rgba(46, 19, 14, .58); }
+.cta-band h2 { color: #fdf3e2; }
+.cta-band .eyebrow { color: var(--accent-light); }
+.form input:focus, .form select:focus, .form textarea:focus { border-bottom-color: var(--accent); }
+.site-footer { background: var(--deep); color: #e6cdb4; }
+.footer-giant a { color: #fdf0de; }
+.footer-giant a:hover, .footer-links a:hover { color: var(--accent-light); }
+.site-footer .brand-name { color: #fdf0de; }
+.site-footer .brand-sub { color: var(--accent-light); }
+.footer-links a { color: #e6cdb4; }
+.areas { color: #c8a586; }
+.copy { border-top-color: #4a241a; color: #b98f6e; }
+.lightbox { background: rgba(34, 14, 10, .96); }
+#to-top:hover { background: var(--accent); }
+.pin-stage { background: var(--deep); }
+.pin-shade { background: radial-gradient(ellipse 62% 46% at 50% 50%, rgba(46,19,14,.6), rgba(46,19,14,0) 72%); }
+.pin-title .eyebrow, .pin-title h2 em { color: var(--accent-light); }
+.quote-band::after { background: rgba(46, 19, 14, .55); }
+.quote-band .eyebrow { color: var(--accent-light); }
+.quote-band .cite { color: #f0d9bd; }
+.offer-row { background: var(--panel); }
+.splash { background: var(--bg); }
+.splash-sub { color: var(--accent); }
+.tier { background: var(--card); border-color: var(--line); }
+.tier.featured { border-color: var(--accent); box-shadow: 0 24px 50px rgba(122, 36, 22, .12); }
+.tier .tag { background: var(--accent); }
+.filter-btn { border-color: var(--line); color: var(--ink); }
+.filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+.filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff6ea; }
+:focus-visible { outline-color: var(--accent); }
