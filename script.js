@@ -1,7 +1,7 @@
 // Paste your Formspree form URL here (for example "https://formspree.io/f/abcdwxyz").
 // Until it is set, the enquiry form opens the visitor's email app instead.
 const FORM_ENDPOINT = "";
-const EMAIL = "info@sunnydhimaneditions.com";
+const EMAIL = "share.captures@gmail.com";
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -132,7 +132,7 @@ if (pxEls.length && !reduceMotion) {
 // Marquee band after the hero (homepage)
 const hero = document.querySelector(".hero");
 if (hero) {
-  const words = ["Toronto", "Lake Como", "Muskoka", "Amalfi Coast", "Niagara", "Destination Weddings", "Fine-Art Wedding Photography"];
+  const words = ["Toronto", "Weddings", "Proposals", "Jaggo Nights", "Birthdays", "Anniversaries", "Events & Celebrations"];
   const seq = words.map((w) => "<span>" + w + "</span><i>◆</i>").join("");
   const band = document.createElement("div");
   band.className = "marquee";
@@ -176,7 +176,7 @@ if (box) {
 }
 
 // Enquiry form
-const form = document.getElementById("enquiry-form");
+const form = document.getElementById("inquiry-form");
 if (form) {
   const params = new URLSearchParams(location.search);
   const preset = params.get("date");
@@ -186,12 +186,12 @@ if (form) {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!form.email.value || !form.email.checkValidity()) {
-      status.textContent = "Please add a valid email so Sunny can reply.";
+      status.textContent = "Please add a valid email so Sam can reply.";
       form.email.focus();
       return;
     }
     const data = new FormData(form);
-    const subject = `Wedding enquiry: ${data.get("wedding_date") || "date to confirm"}${data.get("venue") ? ", " + data.get("venue") : ""}`;
+    const subject = `Enquiry: ${data.get("wedding_date") || "date to confirm"}${data.get("venue") ? ", " + data.get("venue") : ""}`;
 
     if (!FORM_ENDPOINT) {
       const lines = [];
@@ -206,7 +206,7 @@ if (form) {
       const res = await fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
       if (!res.ok) throw new Error();
       form.reset();
-      status.textContent = "Thank you. Sunny will reply personally within 48 hours.";
+      status.textContent = "Thank you. Sam will reply personally, usually within 48 hours.";
     } catch {
       status.textContent = `Something went wrong. Please email ${EMAIL} directly.`;
     }
@@ -255,4 +255,26 @@ if (wallFigs.length) {
   window.addEventListener("scroll", () => { if (!wTick) { wTick = true; requestAnimationFrame(wallUpdate); } }, { passive: true });
   window.addEventListener("resize", wallUpdate);
   wallUpdate();
+}
+
+
+// Portfolio category filters
+const filterBtns = document.querySelectorAll(".filter-btn");
+if (filterBtns.length) {
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      const f = btn.dataset.filter;
+      document.querySelectorAll(".gallery-block[data-category]").forEach((g) => {
+        g.hidden = !(f === "all" || g.dataset.category === f);
+        if (!g.hidden) g.classList.add("in");
+      });
+    });
+  });
+}
+
+// Hero film: hide the YouTube embed when data-saver is on (poster stays)
+if (navigator.connection && navigator.connection.saveData) {
+  const hv = document.querySelector(".hero-video");
+  if (hv) hv.remove();
 }
