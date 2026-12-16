@@ -2167,3 +2167,67 @@ section .wrap.center > .eyebrow.reveal.in, section .wrap.center > h2.reveal.in {
 @media (max-width: 767px) {
   .hero { margin-bottom: 40px; }
 }
+
+/* Pinned columns: luxury clean-up (Samar approved
+   2026-12-15). Headline lives in the centre cream
+   column only, never over photos; wider centre,
+   narrower photo columns, even edges/gutters.
+   Colours locked: existing palette vars only. */
+.pin-col { width: 36%; top: 24px; }
+.pin-col.a { left: 2.5%; }
+.pin-col.b { right: 2.5%; }
+.pin-col img, .pin-col.b img {
+  max-height: 56vh; margin: 0 auto 16px;
+}
+.pin-shade { display: none; }
+.pin-title {
+  left: 50%; right: auto; width: 23%;
+  transform: translateX(-50%);
+  padding: 0 14px;
+}
+.pin-title .eyebrow {
+  color: var(--gold); letter-spacing: .42em;
+  margin: 0 0 26px; text-indent: .42em;
+}
+.pin-title .eyebrow::after {
+  background: var(--gold); width: 46px;
+  margin: 18px auto 0;
+}
+.pin-title h2 {
+  color: var(--racing-dark); text-shadow: none;
+  font-size: clamp(1.9rem, 2.55vw, 3.1rem);
+  line-height: 1.22; max-width: none; margin: 0;
+}
+.pin-title h2 em { color: var(--racing); }
+.pin-title .pin-sub {
+  margin: 26px 0 0; font-family: var(--serif);
+  font-style: italic; font-size: 1.05rem;
+  letter-spacing: .14em; color: var(--gold);
+}
+@media (max-width: 1100px) {
+  .pin-col { width: 35%; }
+  .pin-col.a { left: 2%; }
+  .pin-col.b { right: 2%; }
+  .pin-col img, .pin-col.b img { max-height: 52vh; }
+  .pin-title { width: 26%; }
+  .pin-title h2 { font-size: clamp(1.7rem, 3.1vw, 2.4rem); }
+}
+@media (max-width: 767px) {
+  .pin-col { width: 47%; top: 196px; }
+  .pin-col.a { left: 1.5%; }
+  .pin-col.b { right: 1.5%; }
+  .pin-col img, .pin-col.b img {
+    max-height: 48vh; margin-bottom: 12px;
+  }
+  .pin-title {
+    top: 0; bottom: auto; left: 0; width: 100%;
+    transform: none; padding: 30px 20px 22px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .pin-title .eyebrow { margin-bottom: 16px; }
+  .pin-title .eyebrow::after { margin-top: 12px; }
+  .pin-title h2 { font-size: 1.65rem; line-height: 1.25; }
+  .pin-title h2 br { display: none; }
+  .pin-title .pin-sub { margin-top: 14px; font-size: .95rem; }
+}

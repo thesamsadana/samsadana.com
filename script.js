@@ -241,8 +241,8 @@ if (pinSecs.length) {
       if (!colA || !colB) return;
       const total = sec.offsetHeight - vh;
       const p = total > 0 ? Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / total)) : 0;
-      const travelA = Math.max(0, colA.scrollHeight - vh);
-      const travelB = Math.max(0, colB.scrollHeight - vh);
+      const travelA = Math.max(0, colA.scrollHeight - (vh - colA.offsetTop));
+      const travelB = Math.max(0, colB.scrollHeight - (vh - colB.offsetTop));
       if (reduceMotion) {
         // Static, centred in each column's travel.
         colA.style.transform = "translateY(" + (-travelA / 2) + "px)";
