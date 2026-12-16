@@ -2304,3 +2304,8 @@ section .wrap.center > .eyebrow.reveal.in, section .wrap.center > h2.reveal.in {
   .known-frame, .known-grid img { transition: none; }
   .known-grid figure:hover img { transform: none; }
 }
+
+/* Journal hero captions (2026-12-16) */
+.journal-hero-grid figcaption { padding-top: 14px; text-align: center; }
+.jh-cap-title { display: block; font-family: var(--serif); font-size: 1.15rem; line-height: 1.3; color: var(--ink); }
+.jh-cap-sub { display: block; margin-top: 5px; font-family: var(--sans); font-size: .68rem; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); }
