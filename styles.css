@@ -2330,3 +2330,10 @@ section .wrap.center > .eyebrow.reveal.in, section .wrap.center > h2.reveal.in {
 .posts, .post { opacity: 1; visibility: visible; }
 .posts .post.reveal { opacity: 0; }
 .posts .post.reveal.in { opacity: 1; }
+
+/* Journal hero trio: entry-style caption + Instagram link (2026-12-16) */
+.journal-hero-grid figure.reveal { opacity: 1; transform: none; }
+.journal-hero-grid figcaption { padding: 16px 8px 4px; text-align: center; display: block; opacity: 1; visibility: visible; }
+.jh-cap-title { font-size: 1.35rem; }
+.jh-cap-sub { margin-top: 7px; }
+.jh-cap-link { display: inline-block; margin-top: 12px; }
