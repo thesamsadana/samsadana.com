@@ -2337,3 +2337,13 @@ section .wrap.center > .eyebrow.reveal.in, section .wrap.center > h2.reveal.in {
 .jh-cap-title { font-size: 1.35rem; }
 .jh-cap-sub { margin-top: 7px; }
 .jh-cap-link { display: inline-block; margin-top: 12px; }
+
+/* Journal hero trio: full entry-length captions (2026-12-16) */
+.journal-hero-grid { gap: 28px; }
+.journal-hero-grid figcaption { text-align: left; padding: 18px 2px 4px; }
+.jh-cap-date { display: block; font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.jh-cap-loc { display: block; font-size: .68rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.journal-hero-grid .jh-cap-title { font-size: 1.5rem; line-height: 1.2; margin-bottom: 10px; }
+.jh-cap-story { display: block; color: var(--muted); line-height: 1.65; }
+.journal-hero-grid .jh-cap-link { margin-top: 14px; }
+@media (max-width: 767px) { .journal-hero-grid { gap: 36px; } }
