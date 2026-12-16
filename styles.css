@@ -2246,3 +2246,61 @@ section .wrap.center > .eyebrow.reveal.in, section .wrap.center > h2.reveal.in {
 @media (max-width: 767px) {
   .bleed-grid.about-trio { grid-template-columns: 1fr; gap: 18px; width: calc(100% - 32px); }
 }
+
+/* Known for: staggered editorial trio, oversized numbers */
+.known-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px; align-items: start; width: 100%; max-width: none;
+  margin: 54px 0 8px; text-align: left;
+}
+.known-grid figure { margin: 0; min-width: 0; overflow: visible; }
+.known-grid figure:nth-child(1), .known-grid figure:nth-child(3) { margin-top: 0; }
+.known-grid figure:nth-child(2) { margin-top: 72px; }
+.known-grid .known-hero { grid-row: auto; }
+.known-frame {
+  display: block; overflow: hidden; border-radius: 6px;
+  transition: box-shadow .6s ease;
+}
+.known-grid img {
+  width: 100%; height: auto; aspect-ratio: 3 / 2;
+  max-height: none; object-fit: contain; display: block;
+  transition: transform .8s ease;
+}
+.known-grid figure:hover .known-frame { box-shadow: 0 28px 54px rgba(30,26,21,.20); }
+.known-grid figure:hover img { transform: scale(1.06); }
+.known-grid figcaption {
+  display: flex; align-items: flex-start; gap: 18px;
+  padding-top: 22px; text-align: left;
+}
+.known-grid .known-num {
+  font-family: var(--serif); font-size: 3.4rem; line-height: .85;
+  letter-spacing: 0; color: var(--gold); flex: none;
+}
+.known-cap { display: block; min-width: 0; }
+.known-cap strong {
+  display: block; font-family: var(--serif); font-weight: 500;
+  font-size: 1.6rem; line-height: 1.15; color: var(--ink);
+}
+.known-rule {
+  display: block; width: 42px; height: 1px;
+  background: var(--gold); margin: 14px 0;
+}
+.known-text {
+  display: block; font-family: var(--sans); font-size: .98rem;
+  line-height: 1.65; letter-spacing: .01em; text-transform: none;
+  color: var(--muted);
+}
+@media (max-width: 900px) {
+  .known-grid { gap: 20px; }
+  .known-grid figure:nth-child(2) { margin-top: 44px; }
+  .known-grid .known-num { font-size: 2.5rem; }
+  .known-cap strong { font-size: 1.35rem; }
+}
+@media (max-width: 767px) {
+  .known-grid { grid-template-columns: 1fr; gap: 40px; }
+  .known-grid figure:nth-child(2) { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .known-frame, .known-grid img { transition: none; }
+  .known-grid figure:hover img { transform: none; }
+}
