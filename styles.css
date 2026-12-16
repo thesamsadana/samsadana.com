@@ -2231,3 +2231,18 @@ section .wrap.center > .eyebrow.reveal.in, section .wrap.center > h2.reveal.in {
   .pin-title h2 br { display: none; }
   .pin-title .pin-sub { margin-top: 14px; font-size: .95rem; }
 }
+
+/* About: three photos, one equal row */
+.bleed-grid.about-trio {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px; width: min(1480px, calc(100% - 32px));
+  max-width: none; margin-inline: auto; align-items: start;
+}
+.bleed-grid.about-trio figure { margin: 0; height: auto; }
+.bleed-grid.about-trio figure img {
+  width: 100%; height: auto; aspect-ratio: 3 / 2;
+  max-height: none; object-fit: contain; display: block;
+}
+@media (max-width: 767px) {
+  .bleed-grid.about-trio { grid-template-columns: 1fr; gap: 18px; width: calc(100% - 32px); }
+}
