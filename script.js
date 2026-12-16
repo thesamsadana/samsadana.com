@@ -6,10 +6,11 @@ const EMAIL = "info.samsadana@gmail.com";
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // Cinematic reveal on scroll — sections rise in, grid items stagger
+// threshold 0: very tall sections (journal 50 posts) can never reach 8% visibility, so any-pixel intersection is required or they stay invisible
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const io = ("IntersectionObserver" in window && !reduceMotion) ? new IntersectionObserver((entries) => {
   entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-}, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" }) : null;
+}, { threshold: 0, rootMargin: "0px 0px -6% 0px" }) : null;
 
 function watchReveal(el, delay) {
   el.classList.add("reveal");

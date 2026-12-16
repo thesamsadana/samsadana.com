@@ -2323,3 +2323,10 @@ section .wrap.center > .eyebrow.reveal.in, section .wrap.center > h2.reveal.in {
   .planner-feature-grid { grid-template-columns: 1fr; gap: 28px; }
   .planner-feature { padding-bottom: 48px; }
 }
+
+/* Journal visibility fix (2026-12-16): hero captions + entries must never be hidden */
+.journal-hero-grid figure { overflow: visible; height: auto; }
+.journal-hero-grid figcaption { display: block; opacity: 1; visibility: visible; }
+.posts, .post { opacity: 1; visibility: visible; }
+.posts .post.reveal { opacity: 0; }
+.posts .post.reveal.in { opacity: 1; }
